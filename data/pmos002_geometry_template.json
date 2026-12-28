@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "device_id": "PMOS-002",
+  "device_name": "vertical_n_channel_trench_gate_power_mosfet",
+  "status": "blank_conceptual_template",
+  "units": {
+    "geometry": "m",
+    "doping": "cm^-3",
+    "temperature": "degC",
+    "voltage": "V",
+    "current": "A"
+  },
+  "target_voltage_class_v": null,
+  "geometry": {
+    "cell_pitch_m": null,
+    "trench_width_m": null,
+    "trench_depth_m": null,
+    "trench_corner_radius_m": null,
+    "gate_oxide_thickness_m": null,
+    "gate_electrode_width_m": null,
+    "body_depth_m": null,
+    "source_depth_m": null,
+    "drift_thickness_m": null,
+    "substrate_thickness_m": null
+  },
+  "profiles": {
+    "body_doping_profile_reference": null,
+    "drift_doping_profile_reference": null,
+    "source_doping_profile_reference": null
+  },
+  "process_capabilities": {
+    "trench_etch_reviewed": false,
+    "trench_corner_control_reviewed": false,
+    "trench_dielectric_reviewed": false,
+    "gate_fill_reviewed": false,
+    "termination_reviewed": false,
+    "thermal_budget_reviewed": false
+  },
+  "evidence": {
+    "status": "concept_only",
+    "source": null,
+    "process_split": null,
+    "reviewer": null,
+    "review_date": null,
+    "tcad_dataset": null,
+    "measured_silicon_dataset": null
+  },
+  "qualification": {
+    "drc": "not_started",
+    "lvs": "not_started",
+    "pex": "not_started",
+    "compact_model": "not_started",
+    "held_out_validation": "not_started",
+    "reliability": "not_started"
+  }
+}
