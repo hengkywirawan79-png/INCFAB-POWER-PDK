@@ -147,3 +147,21 @@ Select one section in a netlist with `.lib "generated/incfab_temperature_corners
 
 ## Regression environment correction
 ngspice smoke-test netlists now select the named model-library section explicitly using `.lib "models/incfab_power_si_60v.lib" INCFAB_POWER_SI_60V`, rather than treating a sectioned library as a plain include.
+
+
+## Milestone 14 — paired switching correlation
+- `scripts/correlate_switching.py`: pairs measured and simulated turn-on/turn-off waveforms by condition and event, integrates VDS*ID, compares peaks and slew rates, and reports absolute/percentage errors.
+- `tests/test_correlate_switching.py`: tests pairing, energy/error calculations, missing traces and time-order validation.
+- `data/switching_correlation.schema.md`: defines the paired waveform data contract.
+- `data/example_synthetic_switching_correlation.csv`: synthetic paired traces for software tests only.
+
+Run:
+```sh
+python scripts/correlate_switching.py data/example_synthetic_switching_correlation.csv --out switching_correlation_report.json
+python -m unittest discover -s tests -v
+```
+
+Pair measured and simulated traces only when bus voltage, load current, gate drive/resistance, temperature, device/package, fixture and event window match. The script does not time-align, interpolate, deskew, filter or de-embed traces. Integrated energy is a windowed VDS*ID integral, not automatically standardized Eon/Eoff. No model fitting or device qualification is performed. The example traces are synthetic.
+
+## ngspice transient batch-mode fix
+The inductive switching and double-pulse netlists execute `tran` from explicit `.control` blocks for batch-mode compatibility. This addresses the CI failure where standalone `.tran` directives were not executed by the configured smoke-test command.
