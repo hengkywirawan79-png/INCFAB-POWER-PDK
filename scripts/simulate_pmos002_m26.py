@@ -10,7 +10,7 @@ DEFAULTS = {
  "inductance_h":100e-6,"load_resistance_ohm":0.2,"gate_resistance_ohm":5.0,
  "gate_drive_on_v":8.0,"gate_drive_off_v":0.0,"gate_on_time_s":0.5e-6,
  "gate_off_time_s":5e-6,"diode_forward_v":0.8,"diode_resistance_ohm":0.05,
- "recovery_charge_per_amp_s":100e-9,"recovery_tau_s":100e-9,
+ "recovery_tau_s":100e-9,
  "ambient_c":25.0,"thermal_rth_c_per_w":1.0,"thermal_tau_s":1e-3,
  "initial_vgs_v":0.0,"initial_vds_v":24.0,"initial_inductor_current_a":0.0
 }
@@ -88,7 +88,7 @@ def simulate(config=None,device_parameters=None):
    row["temperature_c"]=c["ambient_c"]+theta
   rows.append(row); prev=row
   if k<n:
-   qrr,_=recovery_state_step(qrr,idio,dt,c["recovery_charge_per_amp_s"],c["recovery_tau_s"])
+   qrr,_=recovery_state_step(qrr,idio,dt,0.0,c["recovery_tau_s"])
    il=implicit_inductor_step(il,c["bus_voltage_v"],step["vds_v"],c["load_resistance_ohm"],c["inductance_h"],dt)
    vgs,vds=step["vgs_v"],step["vds_v"]
  # Magnetic energy change is calculated from endpoints; capacitor storage is omitted.
