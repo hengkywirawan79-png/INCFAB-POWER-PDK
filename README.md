@@ -321,3 +321,17 @@ python -m unittest discover -s tests -v
 ```
 
 The tool compares waveform exports; it does not generate an ngspice deck or execute ngspice. Threshold alignment is not probe deskew, and agreement between two uncalibrated behavioral models is not silicon validation.
+
+
+## Milestone 30 — PMOS-002 ngspice reference circuit
+- `models/incfab_pmos002_behavioral.subckt`: D/G/S behavioral candidate with channel, drift resistance, nonlinear Cgd/Cds charge currents, Cgs and body diode.
+- `testbenches/pmos002_ngspice_reference.cir`: gate-driven 12 V inductive switching circuit with drain-current sensing and waveform export.
+- `docs/PMOS-002_MILESTONE_30.md`: model scope, assumptions and run instructions.
+- `scripts/run_regression.sh` includes this reference deck.
+
+Run:
+```sh
+ngspice -b testbenches/pmos002_ngspice_reference.cir
+```
+
+The deck writes `pmos002_ngspice_reference.dat` in ngspice wrdata format. The subcircuit is an uncalibrated 25 C behavioral candidate. Parser compatibility, numerical stability and correlation remain to be verified; this is not a foundry compact model or silicon validation.
