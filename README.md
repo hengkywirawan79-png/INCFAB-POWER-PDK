@@ -1,36 +1,35 @@
-# INCFAB Power PDK v0.2
+# INCFAB Power PDK v0.3
 
-**Status:** experimental compact-model starter. Parameters are illustrative and uncalibrated. This is not a foundry PDK and is not qualified for tapeout, safety-critical use, or fabrication.
+**Status:** experimental compact-model and extraction framework. Not a foundry PDK; not qualified for tapeout, safety-critical use, or fabrication.
 
 ## Device baseline
-- Device family: N-channel silicon power MOSFET, represented with ngspice's VDMOS compact-model class
-- Nominal class: 60 V research target (not a verified breakdown rating)
-- Nominal gate drive: 10 V
-- Model includes a voltage-dependent gate-drain capacitance representation and intrinsic body-diode behavior supported by the VDMOS model
-- Temperature behavior: simulator model temperature hooks are exposed; no temperature calibration data is supplied
+- N-channel silicon power MOSFET research target, represented in ngspice using its generic VDMOS model.
+- 60 V is a project target label, not a verified breakdown rating.
+- v0.2 VDMOS card remains illustrative and uncalibrated.
 
-## Repository
-- `models/`: parameterized VDMOS model and three-terminal subcircuit
-- `testbenches/`: transfer/output DC and inductive-switching smoke tests
-- `scripts/run_regression.sh`: runs the netlists with ngspice
-- `.github/workflows/ngspice.yml`: CI smoke-test workflow
-- `design_rules/` and `layout/`: unqualified starter files, not foundry geometry rules
-- `docs/`: model interface, scope, calibration checklist, roadmap
+## v0.3 measurement-driven DC extraction
+- `data/measurement_schema.md`: measured-data CSV requirements.
+- `data/example_synthetic_dc.csv`: clearly labelled illustrative fixture; not silicon data.
+- `scripts/fit_dc_parameters.py`: dependency-free Python fit for a transparent square-law DC approximation (VTO, beta, lambda).
+- `tests/`: unit tests for model behavior and fitting.
+- `.github/workflows/python-extraction.yml`: automated Python tests.
 
-## Run locally
-Install ngspice, then from the repository root:
+Run:
 ```sh
-bash scripts/run_regression.sh
-```
-Individual tests:
-```sh
-ngspice -b testbenches/dc_transfer.cir
-ngspice -b testbenches/dc_output.cir
-ngspice -b testbenches/switching_inductive.cir
+python scripts/fit_dc_parameters.py data/example_synthetic_dc.csv --out fit_report.json
+python -m unittest discover -s tests -v
 ```
 
-## Important limitations
-The VDMOS model is a generic compact-model approximation. The supplied parameter values are not extracted from silicon or TCAD. Switching waveforms, capacitance, gate charge, diode recovery, breakdown, SOA, thermal behavior, and reliability must not be treated as device specifications. No verified DRC/LVS, PEX, process recipe, or fabrication data is included.
+The fitted square-law parameters are not directly interchangeable with ngspice VDMOS parameters. This scaffold deliberately does not claim to extract RD/RS, capacitance, gate charge, diode recovery, breakdown, SOA, thermal behavior, or reliability. Those require separate measured datasets and model-specific extraction/validation.
+
+## Existing ngspice regression
+Install ngspice and run:
+```sh
+sh scripts/run_regression.sh
+```
+
+## Qualification boundary
+All v0.2 compact-model values remain illustrative. The synthetic CSV exists only to exercise software. A real extraction requires traceable measured Id-Vgs and Id-Vds data, device identity, temperature, test conditions, instrument calibration, repeatability, and independent validation. No verified DRC/LVS, PEX, process recipe, or fabrication data is included.
 
 ## License
 Apache-2.0 for original repository contents.
