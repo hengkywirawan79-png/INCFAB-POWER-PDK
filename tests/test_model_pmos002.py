@@ -17,6 +17,21 @@ class TrenchCandidateTests(unittest.TestCase):
     def test_capacitance_decreases_with_vds(self):
         self.assertGreater(m.capacitances(0)["cgd_f"],m.capacitances(30)["cgd_f"])
         self.assertGreater(m.capacitances(0)["ciss_f"],m.capacitances(30)["ciss_f"])
+    def test_terminal_charge_conservation(self):
+        q=m.terminal_charges(5,20)
+        self.assertAlmostEqual(q["qg_c"]+q["qd_c"]+q["qs_c"],0.0,places=24)
+    def test_terminal_charge_matches_capacitance_derivative(self):
+        dv=1e-5
+        q1=m.terminal_charges(4+dv,12)["qg_c"]
+        q0=m.terminal_charges(4-dv,12)["qg_c"]
+        c=m.capacitances(12,vgs_v=4)["ciss_f"]
+        self.assertAlmostEqual((q1-q0)/(2*dv),c,delta=c*1e-5)
+    def test_gate_charge_path_starts_at_zero_and_changes(self):
+        path=m.gate_charge_path([(0,20),(4,20),(6,10),(8,2)])
+        self.assertEqual(path[0]["gate_charge_c"],0)
+        self.assertGreater(path[-1]["gate_charge_c"],0)
+    def test_reject_invalid_cgd_voltage_domain(self):
+        with self.assertRaises(ValueError): m.terminal_charges(10,0)
     def test_diode_polarity(self):
         self.assertEqual(m.body_diode_current(-1),0)
         self.assertGreater(m.body_diode_current(0.8),0)
