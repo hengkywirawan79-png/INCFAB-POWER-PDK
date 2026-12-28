@@ -234,3 +234,11 @@ This remains a reduced-order behavioral experiment. It uses explicit Euler, lump
 - `docs/PMOS-002_NUMERICAL_CONVERGENCE.md`: report schema, interpretation and limitations.
 
 The optional tolerance is only a numerical sensitivity screen. It does not establish physical accuracy, energy conservation, ngspice agreement or device qualification. Explicit solver clipping and simplified device physics can still produce converged but physically incorrect results.
+
+## Milestone 23 — PMOS-002 nonlinear drain-source charge
+- `scripts/model_pmos002.py`: adds an independent empirical nonlinear Cds(VDS) law and its analytic integrated Qds(VDS). The terminal charge partition now includes Qds, preserving Qg + Qd + Qs = 0 algebraically. Coss candidate is Cgd + Cds.
+- `tests/test_model_pmos002.py`: adds derivative consistency, independent Cds contribution and odd-charge tests.
+- `scripts/simulate_pmos002_circuit.py`: updates the drain-node KCL using the integrated terminal drain charge and an implicit scalar solve.
+- `docs/PMOS-002_ELECTRICAL_MODEL.md` and `data/pmos002_model_parameters.schema.md`: document the added parameters and assumptions.
+
+Cds parameters remain illustrative and uncalibrated. The charge partition is a lumped behavioral candidate, not geometry-derived depletion physics or a validated compact model. Gate/drain charge coupling is not yet solved as a fully coupled nonlinear matrix; measured Coss(Qoss) and held-out switching validation remain required.
