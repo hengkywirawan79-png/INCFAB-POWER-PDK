@@ -307,3 +307,17 @@ python -m unittest discover -s tests -v
 ```
 
 The output is an energy-accounting diagnostic, not a closed energy-conservation proof. The output/gate charge path integrals are not guaranteed to equal absolute stored energy for a nonlinear multi-terminal device. All input waveforms must be synchronized and use documented sign conventions.
+
+
+## Milestone 29 — PMOS-002 ngspice waveform correlation
+- `scripts/correlate_pmos002_ngspice.py`: compares independently exported ngspice and INCFAB VDS/ID/VGS traces after explicit VGS-threshold event alignment.
+- `tests/test_correlate_pmos002_ngspice.py`: tests alignment, waveform error metrics, switching-energy comparison and invalid inputs.
+- `data/pmos002_ngspice_correlation.schema.md`: defines the waveform export contract and alignment limitations.
+
+Run after exporting matching waveforms from both simulators:
+```sh
+python scripts/correlate_pmos002_ngspice.py exported_waveforms.csv --vgs-threshold-v 4.0
+python -m unittest discover -s tests -v
+```
+
+The tool compares waveform exports; it does not generate an ngspice deck or execute ngspice. Threshold alignment is not probe deskew, and agreement between two uncalibrated behavioral models is not silicon validation.
