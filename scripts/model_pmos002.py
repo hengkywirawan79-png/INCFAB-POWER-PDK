@@ -79,22 +79,20 @@ def drain_current(vgs_v,vds_v,temp_c=25.0,params=None):
     return (lo+hi)/2
 
 def _cgd_from_vdg(vdg_v,p):
-    base=1+vdg_v/p["cgd_vj_v"]
-    if base <= 0:
-        raise ValueError("Vds-Vgs must be greater than -cgd_vj_v")
+    # Even extension avoids a nonphysical singularity when VGS exceeds VDS.
+    base=1+abs(vdg_v)/p["cgd_vj_v"]
     return p["cgd_floor_f"]+p["cgd0_f"]/base**p["cgd_exponent"]
 
 def _integrated_cgd_charge(vdg_v,p):
-    """Integral of Cgd(Vdg) from zero to Vdg; coulombs."""
-    vj=p["cgd_vj_v"]; m=p["cgd_exponent"]
-    base=1+vdg_v/vj
-    if base <= 0:
-        raise ValueError("Vds-Vgs must be greater than -cgd_vj_v")
+    """Integral of even Cgd(|Vdg|) from zero to Vdg; coulombs."""
+    vj=p["cgd_vj_v"]; m=p["cgd_exponent"]; x=abs(vdg_v)
+    base=1+x/vj
     if abs(m-1.0)<1e-10:
         nonlinear=p["cgd0_f"]*vj*math.log(base)
     else:
         nonlinear=p["cgd0_f"]*vj*(base**(1-m)-1)/(1-m)
-    return p["cgd_floor_f"]*vdg_v+nonlinear
+    magnitude=p["cgd_floor_f"]*x+nonlinear
+    return math.copysign(magnitude,vdg_v)
 
 def terminal_charges(vgs_v,vds_v,vs_v=0.0,params=None):
     """Three-terminal charges (Qg,Qd,Qs), with Qg+Qd+Qs exactly zero."""
