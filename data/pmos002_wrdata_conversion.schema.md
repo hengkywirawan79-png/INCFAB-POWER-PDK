@@ -5,7 +5,7 @@ The reference deck writes whitespace-delimited ngspice `wrdata` columns in this 
 python scripts/convert_pmos002_wrdata.py pmos002_ngspice_reference.dat ngspice.csv
 ```
 
-The converter writes `data_source,time_s,vds_v,id_a,vgs_v`. It negates I(VDSENSE), because the zero-volt sense source is oriented from the device drain node D toward DMON and ngspice defines voltage-source current into its positive terminal. For an INCFAB export already using positive drain-to-source current, pass `--source incfab` to retain the current sign.
+The converter writes `data_source,time_s,vds_v,id_a,vgs_v`. It preserves I(VDSENSE): the zero-volt sense source is oriented from device drain node D toward DMON, which is the positive drain-to-source current direction. For an INCFAB export already using positive drain-to-source current, pass `--source incfab`; the sign is also preserved.
 
 Append the two source CSVs (same header) into one combined file, then run:
 ```sh
