@@ -70,6 +70,6 @@ def main():
     a=ap.parse_args()
     result=solve_charge_step(a.vgs_old,a.vds_old,a.dt,a.drive,a.rg,a.il,a.temp_c,a.diode_clamp)
     data=json.dumps(result,indent=2)
-    if a.out: open(a.out,"w").write(data+"\\n")
+    if a.out: open(a.out,"w").write(data+"\n")
     else: print(data)
 if __name__=="__main__": main()
