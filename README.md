@@ -1,26 +1,36 @@
-# INCFAB Power PDK v0.1
+# INCFAB Power PDK v0.2
 
-**Status:** preliminary, uncalibrated research kit. Not suitable for tapeout, safety-critical designs, or fabrication without foundry calibration and review.
+**Status:** experimental compact-model starter. Parameters are illustrative and uncalibrated. This is not a foundry PDK and is not qualified for tapeout, safety-critical use, or fabrication.
 
-## Baseline
-- Device: N-channel vertical silicon trench MOSFET represented by a behavioral SPICE subcircuit
-- Target class: 60 V (nominal research target; not a verified breakdown rating)
+## Device baseline
+- Device family: N-channel silicon power MOSFET, represented with ngspice's VDMOS compact-model class
+- Nominal class: 60 V research target (not a verified breakdown rating)
 - Nominal gate drive: 10 V
-- Temperature range target: -40 °C to 175 °C (not validated)
-- Simulator: ngspice-compatible syntax
-- Layout editor: KLayout (technology file is a starter)
+- Model includes a voltage-dependent gate-drain capacitance representation and intrinsic body-diode behavior supported by the VDMOS model
+- Temperature behavior: simulator model temperature hooks are exposed; no temperature calibration data is supplied
 
-## Contents
-- `models/`: behavioral MOSFET + body diode + parasitic resistances, example model card
-- `design_rules/`: placeholder geometry rules, clearly marked unqualified
-- `layout/`: starter KLayout layer map
-- `testbenches/`: DC and switching examples
-- `docs/`: PDK scope, calibration checklist, roadmap
+## Repository
+- `models/`: parameterized VDMOS model and three-terminal subcircuit
+- `testbenches/`: transfer/output DC and inductive-switching smoke tests
+- `scripts/run_regression.sh`: runs the netlists with ngspice
+- `.github/workflows/ngspice.yml`: CI smoke-test workflow
+- `design_rules/` and `layout/`: unqualified starter files, not foundry geometry rules
+- `docs/`: model interface, scope, calibration checklist, roadmap
 
-## Use
-1. Install ngspice and run a testbench, e.g. `ngspice -b testbenches/dc_transfer.cir`.
-2. Treat all values as illustrative. Do not interpret results as silicon performance.
-3. Replace parameters with extracted/calibrated values from process/device data.
+## Run locally
+Install ngspice, then from the repository root:
+```sh
+bash scripts/run_regression.sh
+```
+Individual tests:
+```sh
+ngspice -b testbenches/dc_transfer.cir
+ngspice -b testbenches/dc_output.cir
+ngspice -b testbenches/switching_inductive.cir
+```
+
+## Important limitations
+The VDMOS model is a generic compact-model approximation. The supplied parameter values are not extracted from silicon or TCAD. Switching waveforms, capacitance, gate charge, diode recovery, breakdown, SOA, thermal behavior, and reliability must not be treated as device specifications. No verified DRC/LVS, PEX, process recipe, or fabrication data is included.
 
 ## License
-Apache-2.0 for original repository contents. Device model is an illustrative educational approximation.
+Apache-2.0 for original repository contents.
