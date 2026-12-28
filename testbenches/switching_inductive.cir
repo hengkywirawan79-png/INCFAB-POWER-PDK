@@ -1,6 +1,6 @@
 * Low-side inductive switching smoke test.
 * Test values are simulation stimuli, NOT device ratings or qualification.
-.include models/incfab_power_si_60v.lib
+.lib "models/incfab_power_si_60v.lib" INCFAB_POWER_SI_60V
 .include models/incfab_power_si_60v.subckt
 VDD bus 0 12
 RLOAD bus nL 0.2
