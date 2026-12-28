@@ -69,6 +69,8 @@ def drain_current(vgs_v,vds_v,temp_c=25.0,params=None):
     p=parameters(params)
     if temp_c <= -273.15: raise ValueError("temperature below absolute zero")
     if vds_v <= 0: return 0.0
+    vth=p["vth_ref_v"]+p["vth_tempco_v_per_c"]*(temp_c-p["reference_temp_c"])
+    if vgs_v <= vth: return 0.0
     lo,hi=0.0,max(1.0,abs(vds_v)/max(p["r_drift_ohm"],1e-12))
     for _ in range(100):
         mid=(lo+hi)/2
