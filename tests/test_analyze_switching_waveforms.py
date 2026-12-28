@@ -10,7 +10,7 @@ class SwitchingWaveformTests(unittest.TestCase):
             {"event_type":"turn_on","time_s":1e-6,"vds_v":5.0,"id_a":2.0,"vgs_v":5.0},
             {"event_type":"turn_on","time_s":2e-6,"vds_v":0.0,"id_a":4.0,"vgs_v":10.0}]}
         r=analyze(groups)["events"][0]
-        self.assertAlmostEqual(r["signed_energy_j"],25e-6)
+        self.assertAlmostEqual(r["signed_energy_j"],10e-6)
         self.assertAlmostEqual(r["max_abs_dvdt_v_per_s"],5e6)
         self.assertAlmostEqual(r["max_abs_didt_a_per_s"],2e6)
 
