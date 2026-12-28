@@ -1,0 +1,16 @@
+name: ngspice smoke tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  ngspice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+      - name: Run smoke tests
+        run: sh scripts/run_regression.sh
