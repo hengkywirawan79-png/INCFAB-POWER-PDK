@@ -242,3 +242,10 @@ The optional tolerance is only a numerical sensitivity screen. It does not estab
 - `docs/PMOS-002_ELECTRICAL_MODEL.md` and `data/pmos002_model_parameters.schema.md`: document the added parameters and assumptions.
 
 Cds parameters remain illustrative and uncalibrated. The charge partition is a lumped behavioral candidate, not geometry-derived depletion physics or a validated compact model. Gate/drain charge coupling is not yet solved as a fully coupled nonlinear matrix; measured Coss(Qoss) and held-out switching validation remain required.
+
+## Milestone 24 — coupled nonlinear gate/drain charge step
+- `scripts/solve_pmos002_charge_step.py`: solves gate and drain charge balance simultaneously using the existing terminal-charge partition, channel-current candidate and optional resistive diode clamp. Uses a finite-difference Jacobian and damped Newton iteration.
+- `tests/test_solve_pmos002_charge_step.py`: checks charge residual convergence, gate-drive response and invalid timestep rejection.
+- `docs/PMOS-002_COUPLED_CHARGE_SOLVER.md`: equations, run instructions and limitations.
+
+This is a single-step solver, not yet a complete transient power-circuit simulation. The terminal-charge and channel models remain empirical and uncalibrated; the diode clamp is not physical reverse-recovery physics. A converged Newton solve proves only that the implemented equations were solved to the stated numerical tolerance. It does not prove physical accuracy, energy conservation or agreement with ngspice/measured silicon.
