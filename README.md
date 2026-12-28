@@ -187,3 +187,10 @@ The optional NRMSE threshold is a user-reviewed numerical screen, not an industr
 - Baseline decision: retain the existing VDMOS model as the planar vertical DMOS reference; treat LDMOS as a separate integrated-power branch. No alternative architecture is claimed to be fabricated or validated.
 
 The register is conceptual. Qualitative trade-offs are not measured performance results. A candidate must progress through process review, physics-based simulation, test-structure review, measured silicon characterization and held-out compact-model validation before it can be considered for a PDK candidate. The 60 V label remains a project target, not a verified breakdown rating.
+
+## Milestone 17 — PMOS-002 trench-gate development specification
+- `docs/PMOS-002_TRENCH_GATE_DEVELOPMENT.md`: conceptual cross-section, terminals, geometry register, operating principles, process-module hypothesis, characterization plan, model strategy and evidence gates.
+- `data/pmos002_geometry_template.json`: blank geometry/process/evidence template; null values are intentional.
+- `data/pmos002_geometry_template.md`: field definitions and measurement provenance requirements.
+
+No geometry dimensions, process recipe, TCAD results, measured silicon, compact-model calibration or fabrication capability are claimed. Trench etch, corner control, trench dielectric and gate fill require explicit process-capability review. PMOS-001 remains the reference device.
