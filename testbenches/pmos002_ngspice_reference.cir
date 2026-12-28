@@ -1,0 +1,19 @@
+* INCFAB PMOS-002 ngspice reference circuit candidate.
+* 12 V / 100 uH illustrative switching stimulus; not a rated test fixture.
+.include models/incfab_pmos002_behavioral.subckt
+
+VDD bus 0 12
+RLOAD bus nL 0.2
+LLOAD nL D 100u
+VDSENSE D DMON 0
+XQ DMON G 0 INCFAB_PMOS002
+VDRV drv 0 PWL(0 0 1u 0 1.02u 10 5u 10 5.02u 0 15u 0 15.02u 10 17u 10 17.02u 0 20u 0)
+RGATE drv G 5
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 2n 20u
+wrdata pmos002_ngspice_reference.dat v(DMON) i(VDSENSE) v(G) i(VDRV)
+.endc
+.end
