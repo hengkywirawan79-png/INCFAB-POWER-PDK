@@ -1,0 +1,15 @@
+{
+  "time_step_s": 1e-8,
+  "stop_time_s": 2e-6,
+  "gate_drive_v": 8.0,
+  "gate_resistance_ohm": 5.0,
+  "vds_initial_v": 20.0,
+  "vds_final_v": 2.0,
+  "vds_ramp_start_s": 5e-7,
+  "vds_ramp_end_s": 1.5e-6,
+  "load_current_a": 2.0,
+  "ambient_c": 25.0,
+  "thermal_rth_c_per_w": 1.0,
+  "thermal_tau_s": 0.001,
+  "device_parameters": {}
+}
