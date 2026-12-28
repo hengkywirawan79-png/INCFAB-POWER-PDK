@@ -65,3 +65,18 @@ The trend extractor requires at least two temperatures. Keep current, gate drive
 
 ## License
 Apache-2.0 for original repository contents.
+
+
+## Switching waveform analysis
+- `scripts/analyze_switching_waveforms.py`: analyzes explicitly windowed turn-on/turn-off waveforms, integrates VDS*ID and reports peak voltage/current and sample-to-sample slew rates.
+- `tests/test_analyze_switching_waveforms.py`: unit tests for energy integration, slew metrics and CSV loading.
+- `data/switching_waveform.schema.md`: waveform schema and acquisition requirements.
+- `data/example_synthetic_switching.csv`: synthetic transition waveforms for software testing only.
+
+Run:
+```sh
+python scripts/analyze_switching_waveforms.py data/example_synthetic_switching.csv --out switching_report.json
+python -m unittest discover -s tests -v
+```
+
+Energy is integrated only over the user-supplied window. This tool does not deskew probes, de-embed parasitics, infer standardized Eon/Eoff or establish SOA/reliability. Synthetic waveforms are not measured device data.
