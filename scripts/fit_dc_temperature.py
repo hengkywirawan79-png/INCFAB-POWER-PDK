@@ -5,7 +5,10 @@ import csv
 import json
 import math
 from pathlib import Path
-from fit_dc_parameters import fit
+try:
+    from .fit_dc_parameters import fit
+except ImportError:  # direct script execution
+    from fit_dc_parameters import fit
 
 REQUIRED={"measurement_type","vgs_v","vds_v","id_a","temperature_c"}
 
