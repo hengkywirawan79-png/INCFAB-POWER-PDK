@@ -2,7 +2,7 @@
 """Self-consistent low-side inductive-switching research solver for PMOS-002."""
 import argparse, csv, json, math
 from pathlib import Path
-from model_pmos002 import parameters, drain_current
+from model_pmos002 import parameters, drain_current, terminal_charges
 DEFAULTS={"time_step_s":1e-9,"stop_time_s":10e-6,"bus_voltage_v":24.0,
 "inductance_h":100e-6,"load_resistance_ohm":0.2,"drain_source_capacitance_f":1e-9,
 "gate_resistance_ohm":5.0,"gate_source_capacitance_f":1e-9,"gate_drain_capacitance_f":2e-10,
@@ -37,17 +37,20 @@ def simulate(config=None,device_parameters=None):
   if not diode_on: qrr*=math.exp(-dt/c["diode_recovery_tau_s"])
   id_total=ids+irr
   dvgs=ig/max(cgate,1e-15)
-  # Implicit drain-node update stabilizes the stiff freewheel-diode RC branch.
-  c_over_dt=c["drain_source_capacitance_f"]/dt
+  # Solve drain-node KCL using integrated nonlinear terminal drain charge.
+  qd_old=terminal_charges(vgs,vds,params=p)["qd_c"]
   v_clamp=c["bus_voltage_v"]+c["diode_forward_v"]
-  v_free=vds+(il-id_total)*dt/c["drain_source_capacitance_f"]
-  if v_free<=v_clamp:
-   vds_next=max(0.0,v_free)
-   idio_next=0.0
-  else:
-   g_d=1.0/max(c["diode_series_ohm"],1e-12)
-   vds_next=(il-id_total+c_over_dt*vds+g_d*v_clamp)/(c_over_dt+g_d)
-   idio_next=max(0.0,(vds_next-v_clamp)*g_d)
+  def drain_residual(v):
+   qd=terminal_charges(vgs,v,params=p)["qd_c"]
+   diode=max(0.0,(v-v_clamp)/max(c["diode_series_ohm"],1e-12))
+   return qd-qd_old-dt*(il-id_total-diode)
+  lo=0.0; hi=max(c["bus_voltage_v"]+100.0,vds+1.0)
+  for _ in range(80):
+   mid=0.5*(lo+hi)
+   if drain_residual(mid)>0: hi=mid
+   else: lo=mid
+  vds_next=0.5*(lo+hi)
+  idio_next=max(0.0,(vds_next-v_clamp)/max(c["diode_series_ohm"],1e-12))
   dil=(c["bus_voltage_v"]-vds-c["load_resistance_ohm"]*il)/c["inductance_h"]
   power=max(0.0,ids*max(vds,0.0))
   if k>0:
