@@ -348,4 +348,4 @@ ngspice -b testbenches/pmos002_ngspice_reference.cir
 python scripts/convert_pmos002_wrdata.py pmos002_ngspice_reference.dat ngspice.csv
 ```
 
-Export the INCFAB simulator trace in the same five-column ngspice wrdata-compatible layout, convert it with `--source incfab`, append both CSV bodies under one header, then run the Milestone 29 correlator. Current sign inversion is specific to the reference deck's VDSENSE orientation. The conversion is a format adapter, not proof of trace equivalence or model validity.
+Export the INCFAB simulator trace in the same five-column ngspice wrdata-compatible layout, convert it with `--source incfab`, append both CSV bodies under one header, then run the Milestone 29 correlator. Drain-current polarity is preserved because VDSENSE is oriented in the positive drain-to-source direction. The conversion is a format adapter, not proof of trace equivalence or model validity.
