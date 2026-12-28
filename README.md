@@ -48,5 +48,20 @@ python -m unittest discover -s tests -v
 
 These are empirical candidate fits, not validated compact-model parameters. Ciss/Coss/Crss can contain overlapping device capacitances and must not be blindly mapped to CJO. Diode IS/N fitting excludes series resistance and high-current effects. The checked-in fixture is synthetic. No measured silicon calibration or qualification is claimed.
 
+
+## v0.8 temperature-trend extraction
+- `scripts/analyze_temperature_trends.py`: extracts empirical RDS(on)-versus-temperature trends and body-diode forward-voltage temperature slope at a common current.
+- `tests/test_analyze_temperature_trends.py`: tests synthetic RDS(on), diode temperature trend and insufficient-temperature rejection.
+- `data/temperature_trend.schema.md`: defines test conditions and extraction limits.
+- `data/example_synthetic_temperature.csv`: synthetic multi-temperature fixture for software testing only.
+
+Run:
+```sh
+python scripts/analyze_temperature_trends.py data/example_synthetic_temperature.csv --out temperature_report.json
+python -m unittest discover -s tests -v
+```
+
+The trend extractor requires at least two temperatures. Keep current, gate drive, pulse width, fixture and measurement method consistent. It does not correct self-heating or extract VTO/KP temperature coefficients, and it does not update model cards. The example fixture is synthetic, not measured silicon data.
+
 ## License
 Apache-2.0 for original repository contents.
