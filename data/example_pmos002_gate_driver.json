@@ -1,0 +1,11 @@
+{
+ "drive_voltage_v":10.0,
+ "total_gate_charge_c":80e-9,
+ "miller_charge_c":25e-9,
+ "driver_resistance_ohm":2.0,
+ "internal_gate_resistance_ohm":1.0,
+ "switching_frequency_hz":100000,
+ "drain_voltage_v":48,
+ "drain_current_a":5,
+ "external_gate_resistance_sweep_ohm":[0,2,5,10,15]
+}
