@@ -1,0 +1,17 @@
+* INCFAB PMOS-002 analytical behavioral subcircuit candidate.
+* Uncalibrated research surrogate; fixed 25 C, not a geometry-derived model.
+* Pins: D G S
+.subckt INCFAB_PMOS002 D G S
+.param VTH=3 BETA=2 LAMBDA=0.02 RDRIFT=20m
+.param CGS=1n CGD0=200p CGD_FLOOR=20p CGD_VJ=5 CGD_M=0.7
+.param CDS0=1n CDS_FLOOR=20p CDS_VJ=8 CDS_M=0.65
+RDR D DI {RDRIFT}
+* Channel current, D-to-S positive. Beta convention matches scripts/model_pmos002.py.
+BCH DI S I = {if(V(G,S)>VTH, if(V(DI,S)<(V(G,S)-VTH), BETA*((V(G,S)-VTH)*V(DI,S)-0.5*V(DI,S)*V(DI,S))*(1+LAMBDA*V(DI,S)), 0.5*BETA*(V(G,S)-VTH)*(V(G,S)-VTH)*(1+LAMBDA*V(DI,S))), 0)}
+CGS1 G S {CGS}
+* Nonlinear charge currents: Qgd and Qds are integrated C(V) expressions.
+B_CGD G D I = {ddt(if(V(G,D)>=0, CGD_FLOOR*V(G,D)+CGD0*CGD_VJ/(1-CGD_M)*(pow(1+abs(V(G,D))/CGD_VJ,1-CGD_M)-1), -(CGD_FLOOR*abs(V(G,D))+CGD0*CGD_VJ/(1-CGD_M)*(pow(1+abs(V(G,D))/CGD_VJ,1-CGD_M)-1))))}
+B_CDS D S I = {ddt(if(V(D,S)>=0, CDS_FLOOR*V(D,S)+CDS0*CDS_VJ/(1-CDS_M)*(pow(1+abs(V(D,S))/CDS_VJ,1-CDS_M)-1), -(CDS_FLOOR*abs(V(D,S))+CDS0*CDS_VJ/(1-CDS_M)*(pow(1+abs(V(D,S))/CDS_VJ,1-CDS_M)-1))))}
+.model INCFAB_PMOS002_BODY D (IS=1p N=1.5 RS=20m)
+DBODY S D INCFAB_PMOS002_BODY
+.ends INCFAB_PMOS002
