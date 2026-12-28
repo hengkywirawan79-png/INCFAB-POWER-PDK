@@ -1,0 +1,60 @@
+schema_version: "1.0"
+register: INCFAB_POWER_MOSFET_ARCHITECTURES
+milestone: 16
+status: research_register
+scope_warning: "Conceptual architecture register only; not a process recipe, validated model, foundry PDK, or fabrication instruction."
+architectures:
+  - id: PMOS-001
+    name: planar_vertical_DMOS
+    class: vertical_silicon_power_MOSFET
+    maturity_role: reference_baseline
+    reuse_outlook: highest_on_established_silicon_power_flows
+    key_modules: [epitaxy, planar_gate_oxidation, polysilicon_gate, implant_diffusion, backside_drain]
+    main_risks: [cell_pitch, channel_density, gate_resistance, drift_resistance]
+    evidence_status: conceptual_register
+  - id: PMOS-002
+    name: trench_gate_MOSFET
+    class: vertical_silicon_power_MOSFET
+    maturity_role: first_alternative
+    reuse_outlook: high_if_trench_and_conformal_gate_modules_exist
+    key_modules: [trench_etch, trench_corner_control, gate_oxide, gate_fill, implant_diffusion]
+    main_risks: [oxide_integrity, trench_profile, corner_field, gate_charge, process_control]
+    evidence_status: conceptual_register
+  - id: PMOS-003
+    name: shielded_gate_trench_MOSFET
+    class: vertical_silicon_power_MOSFET
+    maturity_role: second_trench_variant
+    reuse_outlook: medium_specialized_trench_integration
+    key_modules: [deep_trench, segmented_insulation, shield_electrode, gate_fill]
+    main_risks: [integration_complexity, field_distribution, parasitic_capacitance, oxide_reliability]
+    evidence_status: conceptual_register
+  - id: PMOS-004
+    name: superjunction_MOSFET
+    class: charge_compensated_vertical_silicon_power_MOSFET
+    maturity_role: advanced_process_candidate
+    reuse_outlook: low_requires_specialized_column_process
+    key_modules: [epitaxy_or_deep_trench_fill, p_n_column_formation, charge_balance, termination]
+    main_risks: [charge_balance, column_uniformity, process_cost, termination]
+    evidence_status: conceptual_register
+  - id: PMOS-005
+    name: LDMOS
+    class: lateral_silicon_power_MOSFET
+    maturity_role: separate_integrated_power_branch
+    reuse_outlook: high_on_compatible_BCD_or_analog_platform
+    key_modules: [drift_region, RESURF_or_field_plate, isolation, body_contact]
+    main_risks: [area, drift_resistance, hot_carrier_reliability, isolation]
+    evidence_status: conceptual_register
+  - id: PMOS-006
+    name: split_gate_or_multi_gate_power_MOSFET
+    class: exploratory_multi_terminal_power_device
+    maturity_role: exploratory_research
+    reuse_outlook: uncertain_requires_device_process_codesign
+    key_modules: [segmented_gate, independent_gate_routing, oxide_engineering, parasitic_extraction]
+    main_risks: [terminal_complexity, routing, oxide_reliability, parasitics, manufacturability]
+    evidence_status: conceptual_register
+release_gates: [G0_concept, G1_process_hypothesis, G2_device_simulation, G3_test_structure_review, G4_silicon_characterization, G5_held_out_model_validation, G6_PDK_candidate_review]
+baseline_decision:
+  architecture_id: PMOS-001
+  model: existing_ngspice_VDMOS_baseline
+  voltage_label: 60V_project_target_only
+  qualification: none
