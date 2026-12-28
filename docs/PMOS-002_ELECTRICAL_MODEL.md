@@ -45,7 +45,7 @@ The model now defines a three-terminal charge set:
 - Qd = −Qgd
 - Qs = −Qgs
 
-Therefore Qg + Qd + Qs = 0 by construction. The integrated empirical Cgd law is analytic, including the special exponent-one logarithmic case. The numerical derivative of Qg with respect to Vg at fixed drain/source is checked against the declared Ciss proxy.
+Therefore Qg + Qd + Qs = 0 by construction. The integrated empirical Cgd law is analytic, including the special exponent-one logarithmic case. It uses an even extension in VDS−VGS so the numerical charge function remains defined when VGS exceeds VDS; this is a mathematical stabilization choice, not a claim that the physical capacitance is symmetric. The numerical derivative of Qg with respect to Vg at fixed drain/source is checked against the declared Ciss proxy.
 
 A path-based gate-charge calculator accepts a sequence of (VGS,VDS) samples and reports gate charge relative to the initial sample. A Miller-like region can emerge from the chosen VDS trajectory and Cgd law; it is not a self-consistent switching solution or a calibrated Miller plateau prediction.
 
