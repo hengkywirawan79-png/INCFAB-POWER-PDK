@@ -1,0 +1,18 @@
+* INCFAB double-pulse switching characterization stimulus.
+* Illustrative 12 V / 100 uH setup only; NOT a device rating or qualification.
+* First pulse builds inductor current; off interval allows freewheel;
+* second pulse provides a repeatable turn-on/turn-off observation window.
+.include models/incfab_power_si_60v.lib
+.include models/incfab_power_si_60v.subckt
+
+VDD bus 0 12
+RLOAD bus nL 0.2
+LLOAD nL D 100u
+DFREE D bus INCFAB_FREEWHEEL_D
+
+VDRV drv 0 PWL(0 0 1u 0 1.02u 10 5u 10 5.02u 0 15u 0 15.02u 10 17u 10 17.02u 0 20u 0)
+RGATE drv G 5
+XQ D G 0 INCFAB_NMOS_60V
+
+.tran 5n 20u
+.end
