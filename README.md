@@ -349,3 +349,19 @@ python scripts/convert_pmos002_wrdata.py pmos002_ngspice_reference.dat ngspice.c
 ```
 
 Export the INCFAB simulator trace in the same five-column ngspice wrdata-compatible layout, convert it with `--source incfab`, append both CSV bodies under one header, then run the Milestone 29 correlator. Drain-current polarity is preserved because VDSENSE is oriented in the positive drain-to-source direction. The conversion is a format adapter, not proof of trace equivalence or model validity.
+
+
+## Milestone 32 — PMOS-002 parameter sensitivity and discrete optimization
+- `scripts/analyze_pmos002_sensitivity.py`: computes baseline metrics, one-at-a-time parameter effects, influence rankings and a bounded Cartesian parameter grid.
+- Supports VTH, beta, drift resistance, Cgs, Cgd and Cds sweeps, plus other analytical-model parameters.
+- Reports channel current, capacitances, terminal charges, quasi-static Eoss integral and body-diode current. Optional `peak_vds_proxy_v` uses a first-order `VDS + Lstray*|di/dt|` estimate.
+- Optional target values and weights select the lowest-error candidate in the supplied discrete grid.
+- `tests/test_analyze_pmos002_sensitivity.py`, `data/pmos002_sensitivity.schema.md` and `data/example_pmos002_sensitivity.json` document and test the workflow.
+
+Run:
+```sh
+python scripts/analyze_pmos002_sensitivity.py data/example_pmos002_sensitivity.json --out pmos002_sensitivity_report.json
+python -m unittest discover -s tests -v
+```
+
+The example targets are illustrative, not measured. This is analytical sensitivity screening and discrete candidate selection—not ngspice transient optimization, measured-data calibration, unique parameter identification or physical validation. Eoss and peak-VDS outputs are explicitly quasi-static/first-order proxies.
