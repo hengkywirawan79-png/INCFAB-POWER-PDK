@@ -264,3 +264,18 @@ python -m unittest discover -s tests -v
 ```
 
 This is a reduced-order research demonstrator, not a validated compact model. Diode reverse recovery is not dynamically modeled; the freewheel path is a piecewise resistive clamp. Inductor integration remains explicit Euler. Energy totals are partial diagnostics, not a closed energy-conservation proof. No measured-silicon calibration, ngspice correlation, TCAD, SOA or reliability qualification is claimed.
+
+
+## Milestone 26 — diode recovery state and implicit inductor update
+- `scripts/simulate_pmos002_m26.py`: adds a one-state reverse-recovery charge reservoir, backward-Euler inductor-current update, lagged thermal feedback and partial energy diagnostics.
+- `tests/test_simulate_pmos002_m26.py`: tests recovery accumulation/decay, inductor update, energy residual and integrated smoke behavior.
+- `docs/PMOS-002_MILESTONE_26.md`: model equations, run instructions and limitations.
+- `data/example_pmos002_m26.json`: illustrative configuration.
+
+Run:
+```sh
+python scripts/simulate_pmos002_m26.py data/example_pmos002_m26.json
+python -m unittest discover -s tests -v
+```
+
+The recovery state is a phenomenological one-state approximation, not semiconductor carrier-transport physics. The energy residual is partial and omits output-capacitor storage, gate-driver energy, diode stored-charge energy, parasitics and thermal-boundary terms. No measured-silicon calibration or device qualification is claimed.
