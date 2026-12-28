@@ -335,3 +335,17 @@ ngspice -b testbenches/pmos002_ngspice_reference.cir
 ```
 
 The deck writes `pmos002_ngspice_reference.dat` in ngspice wrdata format. The subcircuit is an uncalibrated 25 C behavioral candidate. Parser compatibility, numerical stability and correlation remain to be verified; this is not a foundry compact model or silicon validation.
+
+
+## Milestone 31 — PMOS-002 waveform export conversion
+- `scripts/convert_pmos002_wrdata.py`: converts the reference deck's ngspice `wrdata` output to the Milestone 29 correlation CSV schema.
+- `tests/test_convert_pmos002_wrdata.py`: verifies vector-column selection, drain-current sign convention, INCFAB sign passthrough and time-order validation.
+- `data/pmos002_wrdata_conversion.schema.md`: documents the expected export vectors and conversion assumptions.
+
+Run after the ngspice reference deck:
+```sh
+ngspice -b testbenches/pmos002_ngspice_reference.cir
+python scripts/convert_pmos002_wrdata.py pmos002_ngspice_reference.dat ngspice.csv
+```
+
+Export the INCFAB simulator trace in the same five-column ngspice wrdata-compatible layout, convert it with `--source incfab`, append both CSV bodies under one header, then run the Milestone 29 correlator. Current sign inversion is specific to the reference deck's VDSENSE orientation. The conversion is a format adapter, not proof of trace equivalence or model validity.
