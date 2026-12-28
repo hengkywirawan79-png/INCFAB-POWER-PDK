@@ -1,0 +1,21 @@
+{
+  "base_parameters": {},
+  "parameter_grid": {
+    "vth_ref_v": [
+      2.7,
+      2.8,
+      2.9
+    ],
+    "beta_ref_a_per_v2": [
+      1.6,
+      1.8,
+      2
+    ],
+    "r_drift_ohm": [
+      0.01,
+      0.015,
+      0.02
+    ]
+  },
+  "profile_tolerance_fraction": 0.05
+}
