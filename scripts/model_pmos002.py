@@ -78,12 +78,52 @@ def drain_current(vgs_v,vds_v,temp_c=25.0,params=None):
         else: lo=mid
     return (lo+hi)/2
 
-def capacitances(vds_v,params=None):
+def _cgd_from_vdg(vdg_v,p):
+    base=1+vdg_v/p["cgd_vj_v"]
+    if base <= 0:
+        raise ValueError("Vds-Vgs must be greater than -cgd_vj_v")
+    return p["cgd_floor_f"]+p["cgd0_f"]/base**p["cgd_exponent"]
+
+def _integrated_cgd_charge(vdg_v,p):
+    """Integral of Cgd(Vdg) from zero to Vdg; coulombs."""
+    vj=p["cgd_vj_v"]; m=p["cgd_exponent"]
+    base=1+vdg_v/vj
+    if base <= 0:
+        raise ValueError("Vds-Vgs must be greater than -cgd_vj_v")
+    if abs(m-1.0)<1e-10:
+        nonlinear=p["cgd0_f"]*vj*math.log(base)
+    else:
+        nonlinear=p["cgd0_f"]*vj*(base**(1-m)-1)/(1-m)
+    return p["cgd_floor_f"]*vdg_v+nonlinear
+
+def terminal_charges(vgs_v,vds_v,vs_v=0.0,params=None):
+    """Three-terminal charges (Qg,Qd,Qs), with Qg+Qd+Qs exactly zero."""
     p=parameters(params)
-    v=max(0.0,vds_v)
-    cgd=p["cgd_floor_f"]+p["cgd0_f"]/(1+v/p["cgd_vj_v"])**p["cgd_exponent"]
-    return {"cgs_f":p["cgs_f"],"cgd_f":cgd,"ciss_f":p["cgs_f"]+cgd,
-            "crss_f":cgd,"coss_f":cgd}
+    vgs=vgs_v-vs_v
+    vdg=vds_v-vgs_v
+    qgs=p["cgs_f"]*vgs
+    qgd=-_integrated_cgd_charge(vdg,p)
+    qg=qgs+qgd
+    qd=-qgd
+    qs=-qgs
+    return {"qg_c":qg,"qd_c":qd,"qs_c":qs}
+
+def capacitances(vds_v,params=None,vgs_v=0.0):
+    p=parameters(params)
+    cgd=_cgd_from_vdg(vds_v-vgs_v,p)
+    # Small-signal proxies under the declared grounded-terminal convention.
+    return {"cgs_f":p["cgs_f"],"cgd_f":cgd,
+            "ciss_f":p["cgs_f"]+cgd,"crss_f":cgd,"coss_f":cgd}
+
+def gate_charge_path(points,params=None):
+    """Return incremental gate charge along [(Vgs,Vds), ...] path samples."""
+    if len(points)<2: raise ValueError("at least two (Vgs,Vds) path points required")
+    p=parameters(params); rows=[]; q0=None
+    for vgs,vds in points:
+        q=terminal_charges(vgs,vds,params=p)["qg_c"]
+        if q0 is None: q0=q
+        rows.append({"vgs_v":vgs,"vds_v":vds,"gate_charge_c":q-q0})
+    return rows
 
 def body_diode_current(v_anode_cathode_v,temp_c=25.0,params=None):
     """Positive current from body-diode anode (body/source) to cathode (drain)."""
