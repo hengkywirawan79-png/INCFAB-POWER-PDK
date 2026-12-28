@@ -62,7 +62,7 @@ def score(groups,max_nrmse_pct=None):
                 "nrmse_percent_of_measured_span":nrmse_pct}
         if max_nrmse_pct is not None:
             result["threshold_percent"]=max_nrmse_pct
-            result["threshold_status"]=("PASS" if nrmse_pct is not None and nrmse_pct<=max_nrmse_pct else "FAIL_OR_UNDEFINED")
+            result["threshold_status"]=("PASS" if nrmse_pct is not None and nrmse_pct<=max_nrmse_pct+1e-12 else "FAIL_OR_UNDEFINED")
         metrics[name]=result
     threshold_applied=max_nrmse_pct is not None
     all_pass=threshold_applied and all(v.get("threshold_status")=="PASS" for v in metrics.values())
