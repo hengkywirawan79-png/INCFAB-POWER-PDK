@@ -471,3 +471,16 @@ python scripts/optimize_pmos002_switching.py data/example_pmos002_switching_opti
 python -m unittest discover -s tests -v
 ```
 The objective is a first-order estimate using Qg*Vdrive*f and VDS*ID*Qgd/Ipeak. It is not a validated loss optimizer: actual Miller plateau, asymmetric switching, parasitics, Coss, reverse recovery, EMI, thermal feedback and SOA are not resolved. Validate candidate points with nonlinear SPICE and device-specific double-pulse/thermal measurements.
+
+## Milestone 40 — package parasitic screening
+- `scripts/analyze_pmos002_package.py`: compare package resistance and inductance candidates; estimate I·R drops, L·di/dt voltage excursions, conduction loss and stored magnetic energy.
+- `tests/test_analyze_pmos002_package.py`: checks overshoot arithmetic, inductance sensitivity and input validation.
+- `data/pmos002_package_parasitics.schema.md`: input schema, equations and limitations.
+- Example package cases: `data/example_pmos002_package_parasitics.json`.
+
+Run:
+```sh
+python scripts/analyze_pmos002_package.py data/example_pmos002_package_parasitics.json --out package_report.json
+python -m unittest discover -s tests -v
+```
+This is a magnitude-oriented screening estimate, not a signed commutation-loop simulation. Mutual coupling, package/PCB frequency response, nonlinear capacitance, avalanche and thermal effects are not modeled. Use extracted or measured parasitics and validate with SPICE plus double-pulse testing.
