@@ -1,4 +1,6 @@
-import csv, tempfile, unittest
+import csv, tempfile, unittest, pathlib, sys
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
 from pathlib import Path
 from convert_pmos002_wrdata import convert
 
