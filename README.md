@@ -431,3 +431,16 @@ Configuration example:
 The existing scalar `thermal_rth_c_per_w` and `thermal_tau_s` remain the fallback one-pole option.
 
 This is reduced-order, lagged electrothermal feedback, not a calibrated thermal network. Device/package/mounting-specific measured Foster parameters are needed. Diode recovery temperature feedback, spatial gradients, several energy terms and qualification remain outside this implementation; no SOA or safe-junction rating is implied.
+
+## Milestone 37 — SOA and avalanche waveform screening
+- `scripts/analyze_pmos002_soa.py`: reports peak VDS/ID/power, integrated VDS×ID energy, optional temperature threshold checks, and an avalanche excess-voltage energy candidate.
+- `tests/test_analyze_pmos002_soa.py`: validates metrics, candidate-limit reporting, avalanche calculation, monotonic time and missing-temperature handling.
+- `data/pmos002_soa.schema.md`: input schema and important model boundaries.
+- Synthetic input and candidate thresholds: `data/example_synthetic_pmos002_soa.csv`, `data/example_pmos002_soa_limits.json`.
+
+Run:
+```sh
+python scripts/analyze_pmos002_soa.py data/example_synthetic_pmos002_soa.csv data/example_pmos002_soa_limits.json --out soa_screen.json
+python -m unittest discover -s tests -v
+```
+This is an arithmetic screening utility, not pulse-width-specific SOA modeling, validated EAS measurement, device rating, or design approval. All thresholds are user-entered candidates; transient thermal impedance and qualification evidence are absent.
