@@ -1,0 +1,19 @@
+# Starter layout rules ONLY. Not process design rules from a foundry.
+technology: INCFAB_POWER_SI_60V
+status: unqualified_placeholder
+units: um
+layers:
+  active: {layer: 1, datatype: 0}
+  gate: {layer: 2, datatype: 0}
+  contact: {layer: 3, datatype: 0}
+  metal1: {layer: 10, datatype: 0}
+  metal2: {layer: 11, datatype: 0}
+  passivation: {layer: 20, datatype: 0}
+placeholder_rules:
+  min_active_width: 1.0
+  min_gate_width: 0.5
+  min_contact_size: 0.5
+  min_metal1_width: 1.0
+  min_metal2_width: 1.5
+  min_spacing: 0.5
+note: Replace every rule with foundry-approved values before layout signoff.
