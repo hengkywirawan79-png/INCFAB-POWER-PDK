@@ -1,0 +1,8 @@
+{
+  "vds_limit_v": 18,
+  "id_limit_a": 3.5,
+  "power_limit_w": 55,
+  "energy_limit_j": 0.0001,
+  "temp_limit_c": 60,
+  "avalanche_voltage_v": 15
+}
