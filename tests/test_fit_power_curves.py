@@ -1,3 +1,4 @@
+import csv
 import math
 import tempfile
 import unittest
@@ -24,10 +25,20 @@ class CurveFitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fit_diode([(0.5, 0.01, 25), (0.55, 0.02, 25), (0.6, 0.03, 50)])
 
-    def test_reads_repository_synthetic_fixture(self):
-        rows = read_rows(Path("data/example_synthetic_power.csv"))
-        report = analyze(rows)
-        self.assertIn("ciss", report["capacitance"])
+    def test_csv_integration_with_three_points_per_curve(self):
+        header = ["measurement_type","voltage_v","current_a","capacitance_f","temperature_c"]
+        rows = [
+            ["ciss",0,"",2e-9,25],["ciss",2,"",1.2e-9,25],["ciss",5,"",0.8e-9,25],
+            ["diode_forward",0.45,0.001,"",25],
+            ["diode_forward",0.50,0.006,"",25],
+            ["diode_forward",0.55,0.03,"",25],
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/"measured.csv"
+            with path.open("w",newline="",encoding="utf-8") as f:
+                writer=csv.writer(f); writer.writerow(header); writer.writerows(rows)
+            report=analyze(read_rows(path))
+        self.assertIn("ciss",report["capacitance"])
         self.assertIsNotNone(report["body_diode"])
 
 if __name__ == "__main__":
