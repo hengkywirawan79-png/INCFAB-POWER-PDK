@@ -202,3 +202,11 @@ No geometry dimensions, process recipe, TCAD results, measured silicon, compact-
 - `data/pmos002_model_parameters.schema.md`: model parameter contract.
 
 This is an uncalibrated analytical behavioral candidate, not a geometry-derived compact model. Capacitances are not charge-conserving; Coss is only a provisional proxy. No ngspice subcircuit is published until the model's charge and power-device behavior can be validated. Defaults are illustrative, not measured silicon data.
+
+
+## Milestone 19 — PMOS-002 charge-conserving terminal-charge candidate
+- `scripts/model_pmos002.py`: adds analytically integrated nonlinear gate-drain charge, three-terminal charge partition and gate-charge path evaluation.
+- `tests/test_model_pmos002.py`: adds charge-sum conservation, differential-capacitance consistency, gate-charge path and domain tests.
+- `docs/PMOS-002_ELECTRICAL_MODEL.md`: records the equations and remaining model limitations.
+
+The charge partition conserves total terminal charge by construction, but it is not a fully physical compact model. Coss remains a Cgd-only proxy; reverse recovery, avalanche, electrothermal feedback and ngspice transient validation remain open.
