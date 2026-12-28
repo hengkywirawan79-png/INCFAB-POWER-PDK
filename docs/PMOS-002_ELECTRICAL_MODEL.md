@@ -34,3 +34,19 @@ python -m unittest discover -s tests -v
 At minimum: transfer/output curves over temperature; pulsed RDS(on); Ciss/Coss/Crss versus VDS and frequency; gate-charge curves; body-diode I-V and reverse recovery; switching waveforms with deskewed probes and documented fixture parasitics. Record wafer/process split, geometry, package, measurement uncertainty and provenance.
 
 Do not use the candidate for device selection, SOA, avalanche, thermal safety or fabrication decisions.
+
+
+## Milestone 19 — terminal-charge formulation (research improvement)
+
+The model now defines a three-terminal charge set:
+- Qgs = Cgs × (Vg − Vs)
+- Qgd = − integral[Cgd(Vds − Vg) d(Vds − Vg)]
+- Qg = Qgs + Qgd
+- Qd = −Qgd
+- Qs = −Qgs
+
+Therefore Qg + Qd + Qs = 0 by construction. The integrated empirical Cgd law is analytic, including the special exponent-one logarithmic case. The numerical derivative of Qg with respect to Vg at fixed drain/source is checked against the declared Ciss proxy.
+
+A path-based gate-charge calculator accepts a sequence of (VGS,VDS) samples and reports gate charge relative to the initial sample. A Miller-like region can emerge from the chosen VDS trajectory and Cgd law; it is not a self-consistent switching solution or a calibrated Miller plateau prediction.
+
+**Remaining limitations:** this is a lumped three-terminal charge partition, not a full surface-potential compact model. Coss remains a Cgd-only proxy because no independent drain-source depletion charge is implemented. No Qrr/reverse-recovery dynamics, avalanche, charge trapping, self-heating feedback, or ngspice transient integration is included. Charge conservation alone does not establish physical accuracy.
