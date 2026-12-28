@@ -249,3 +249,18 @@ Cds parameters remain illustrative and uncalibrated. The charge partition is a l
 - `docs/PMOS-002_COUPLED_CHARGE_SOLVER.md`: equations, run instructions and limitations.
 
 This is a single-step solver, not yet a complete transient power-circuit simulation. The terminal-charge and channel models remain empirical and uncalibrated; the diode clamp is not physical reverse-recovery physics. A converged Newton solve proves only that the implemented equations were solved to the stated numerical tolerance. It does not prove physical accuracy, energy conservation or agreement with ngspice/measured silicon.
+
+
+## Milestone 25 — integrated PMOS-002 transient demonstrator
+- `scripts/simulate_pmos002_integrated.py`: integrates the Milestone 24 implicit gate/drain charge step with a lumped inductive-load update and lagged one-pole electrothermal feedback.
+- `tests/test_simulate_pmos002_integrated.py`: checks charge residuals, energy diagnostics, thermal response and configuration validation.
+- `docs/PMOS-002_INTEGRATED_TRANSIENT.md`: equations, run instructions and limitations.
+- `data/example_pmos002_integrated.json`: illustrative simulation configuration only.
+
+Run:
+```sh
+python scripts/simulate_pmos002_integrated.py data/example_pmos002_integrated.json
+python -m unittest discover -s tests -v
+```
+
+This is a reduced-order research demonstrator, not a validated compact model. Diode reverse recovery is not dynamically modeled; the freewheel path is a piecewise resistive clamp. Inductor integration remains explicit Euler. Energy totals are partial diagnostics, not a closed energy-conservation proof. No measured-silicon calibration, ngspice correlation, TCAD, SOA or reliability qualification is claimed.
