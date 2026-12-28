@@ -219,3 +219,11 @@ The charge partition conserves total terminal charge by construction, but it is 
 - `docs/PMOS-002_DYNAMIC_SWITCHING.md`: governing assumptions and limitations.
 
 This is not a self-consistent switching circuit simulation: VDS(t) is prescribed and load current is not solved. Qrr is a pulse-shape helper, not a carrier-storage diode model. Thermal response is simplified and not fully coupled into the electrical solution. Example values are synthetic.
+
+## Milestone 21 — PMOS-002 coupled inductive circuit candidate
+- `scripts/simulate_pmos002_circuit.py`: reduced-order coupled gate, drain and inductor transient solver with a freewheel diode, simplified reverse-recovery state and one-pole thermal response.
+- `tests/test_simulate_pmos002_circuit.py`: six software tests for current ramp, gate switching, bounded drain voltage, energy/temperature, recovery pulse and input validation.
+- `data/example_pmos002_circuit.json`: illustrative 24 V inductive-load configuration.
+- `docs/PMOS-002_CIRCUIT_SIMULATION.md`: topology, equations, assumptions and validation requirements.
+
+This remains a reduced-order behavioral experiment. It uses explicit Euler, lumped Cds, approximate gate capacitance, a piecewise diode and simplified reverse recovery. No ngspice correlation or measured-data validation is claimed. Run timestep-convergence and energy-balance checks before extending its use.
