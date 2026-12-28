@@ -194,3 +194,11 @@ The register is conceptual. Qualitative trade-offs are not measured performance 
 - `data/pmos002_geometry_template.md`: field definitions and measurement provenance requirements.
 
 No geometry dimensions, process recipe, TCAD results, measured silicon, compact-model calibration or fabrication capability are claimed. Trench etch, corner control, trench dielectric and gate fill require explicit process-capability review. PMOS-001 remains the reference device.
+
+## Milestone 18 — PMOS-002 analytical electrical model candidate
+- `scripts/model_pmos002.py`: channel/drift-current approximation, empirical terminal-capacitance proxies, body diode and first-order temperature trends.
+- `tests/test_model_pmos002.py`: unit tests for polarity, monotonic trends, parameter validation and temperature behavior.
+- `docs/PMOS-002_ELECTRICAL_MODEL.md`: equations, operating scope, calibration needs and limitations.
+- `data/pmos002_model_parameters.schema.md`: model parameter contract.
+
+This is an uncalibrated analytical behavioral candidate, not a geometry-derived compact model. Capacitances are not charge-conserving; Coss is only a provisional proxy. No ngspice subcircuit is published until the model's charge and power-device behavior can be validated. Defaults are illustrative, not measured silicon data.
