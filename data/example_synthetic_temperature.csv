@@ -1,0 +1,13 @@
+measurement_type,voltage_v,current_a,capacitance_f,time_s,gate_voltage_v,gate_charge_c,temperature_c
+rds_on,0.10,10,,,,,25
+rds_on,0.12,10,,,,,75
+rds_on,0.14,10,,,,,125
+diode_forward,0.70,1,,,,,25
+diode_forward,0.75,2,,,,,25
+diode_forward,0.80,4,,,,,25
+diode_forward,0.65,1,,,,,75
+diode_forward,0.70,2,,,,,75
+diode_forward,0.75,4,,,,,75
+diode_forward,0.60,1,,,,,125
+diode_forward,0.65,2,,,,,125
+diode_forward,0.70,4,,,,,125
