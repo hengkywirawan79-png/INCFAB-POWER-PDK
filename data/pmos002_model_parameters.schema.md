@@ -13,6 +13,10 @@ The optional JSON override file for `scripts/model_pmos002.py` is a flat object.
 | cgd_floor_f | F | High-bias Cgd floor |
 | cgd_vj_v | V | Empirical Cgd voltage scale |
 | cgd_exponent | dimensionless | Empirical Cgd exponent |
+| cds0_f | F | Zero-bias drain-source capacitance coefficient |
+| cds_floor_f | F | High-bias drain-source capacitance floor |
+| cds_vj_v | V | Empirical Cds voltage scale |
+| cds_exponent | dimensionless | Empirical Cds exponent |
 | diode_is_a | A | Diode saturation-current candidate |
 | diode_ideality | dimensionless | Diode ideality factor |
 | diode_series_ohm | ohm | Diode series resistance |
