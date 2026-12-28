@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-properties>
+ <properties><name>Active</name><source>1/0</source><fill-color>#8cc8ff</fill-color><frame-color>#0055aa</frame-color></properties>
+ <properties><name>Gate</name><source>2/0</source><fill-color>#ff9999</fill-color><frame-color>#aa0000</frame-color></properties>
+ <properties><name>Contact</name><source>3/0</source><fill-color>#ffff99</fill-color><frame-color>#888800</frame-color></properties>
+ <properties><name>Metal 1</name><source>10/0</source><fill-color>#99dd99</fill-color><frame-color>#008800</frame-color></properties>
+ <properties><name>Metal 2</name><source>11/0</source><fill-color>#cc99ff</fill-color><frame-color>#550088</frame-color></properties>
+ <properties><name>Passivation</name><source>20/0</source><fill-color>#cccccc</fill-color><frame-color>#444444</frame-color></properties>
+</layer-properties>
