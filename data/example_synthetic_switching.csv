@@ -1,0 +1,11 @@
+event_id,event_type,time_s,vds_v,id_a,vgs_v
+turn_on_01,turn_on,0,48,0.2,0
+turn_on_01,turn_on,0.0000001,40,1.0,3
+turn_on_01,turn_on,0.0000002,25,3.0,6
+turn_on_01,turn_on,0.0000003,8,5.0,9
+turn_on_01,turn_on,0.0000004,1,5.2,10
+turn_off_01,turn_off,0,1,5.0,10
+turn_off_01,turn_off,0.0000001,8,4.8,7
+turn_off_01,turn_off,0.0000002,25,3.0,4
+turn_off_01,turn_off,0.0000003,48,1.0,1
+turn_off_01,turn_off,0.0000004,52,0.2,0
