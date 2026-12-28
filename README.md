@@ -279,3 +279,17 @@ python -m unittest discover -s tests -v
 ```
 
 The recovery state is a phenomenological one-state approximation, not semiconductor carrier-transport physics. The energy residual is partial and omits output-capacitor storage, gate-driver energy, diode stored-charge energy, parasitics and thermal-boundary terms. No measured-silicon calibration or device qualification is claimed.
+
+
+## Milestone 27 — timestep convergence assessment
+- `scripts/analyze_pmos002_convergence_m27.py`: runs Milestone 26 at successively halved timesteps and compares energy, peak-voltage, peak-current and peak-temperature metrics.
+- `tests/test_analyze_pmos002_convergence_m27.py`: tests report structure, invalid settings and the corrected Milestone 26 configuration validation.
+- `docs/PMOS-002_MILESTONE_27.md`: defines the convergence interpretation and limitations.
+
+Run:
+```sh
+python scripts/analyze_pmos002_convergence_m27.py data/example_pmos002_m26.json --levels 3 --tolerance 0.05
+python -m unittest discover -s tests -v
+```
+
+Convergence is numerical consistency under timestep refinement only; it does not establish physical accuracy, complete energy conservation, ngspice agreement or silicon correlation.
