@@ -444,3 +444,16 @@ python scripts/analyze_pmos002_soa.py data/example_synthetic_pmos002_soa.csv dat
 python -m unittest discover -s tests -v
 ```
 This is an arithmetic screening utility, not pulse-width-specific SOA modeling, validated EAS measurement, device rating, or design approval. All thresholds are user-entered candidates; transient thermal impedance and qualification evidence are absent.
+
+## Milestone 38 — gate-driver co-design resistance sweep
+- `scripts/analyze_pmos002_gate_driver.py`: first-order sweep for external gate resistance, gate peak-current candidate, charge/Miller interval, switching-loss candidate, gate-drive loss, and approximate resistor loss split.
+- `tests/test_analyze_pmos002_gate_driver.py`: checks resistance-speed tradeoff and input validation.
+- `data/pmos002_gate_driver.schema.md`: equations, data contract and limitations.
+- Example input: `data/example_pmos002_gate_driver.json`.
+
+Run:
+```sh
+python scripts/analyze_pmos002_gate_driver.py data/example_pmos002_gate_driver.json --out gate_driver_report.json
+python -m unittest discover -s tests -v
+```
+This is a simplified analytical sweep: constant peak gate current, symmetric transition approximation, and no nonlinear Miller plateau dynamics, parasitic inductance, Coss, reverse recovery or thermal loop. Results are candidates only and require device-condition-matched gate-charge data and validation against SPICE and double-pulse measurements.
