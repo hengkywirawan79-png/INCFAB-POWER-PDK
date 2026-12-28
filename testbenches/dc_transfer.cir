@@ -1,6 +1,6 @@
 * DC transfer smoke test: drain current versus gate voltage
 * Run from repository root with ngspice -b testbenches/dc_transfer.cir
-.include models/incfab_power_si_60v.lib
+.lib "models/incfab_power_si_60v.lib" INCFAB_POWER_SI_60V
 .include models/incfab_power_si_60v.subckt
 VDS D 0 1
 VGS G 0 0
