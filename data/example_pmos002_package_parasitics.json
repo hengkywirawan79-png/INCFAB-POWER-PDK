@@ -1,0 +1,12 @@
+{
+ "bus_voltage_v": 48.0,
+ "drain_current_a": 10.0,
+ "drain_current_slew_a_per_s": 100000000.0,
+ "gate_current_a": 1.0,
+ "gate_current_slew_a_per_s": 10000000.0,
+ "gate_drive_voltage_v": 10.0,
+ "packages": [
+  {"name":"wirebond_baseline","drain_resistance_ohm":0.008,"source_resistance_ohm":0.008,"gate_resistance_ohm":0.4,"drain_inductance_h":8e-9,"source_inductance_h":4e-9,"gate_inductance_h":2e-9},
+  {"name":"kelvin_source_candidate","drain_resistance_ohm":0.006,"source_resistance_ohm":0.004,"gate_resistance_ohm":0.3,"drain_inductance_h":5e-9,"source_inductance_h":1e-9,"gate_inductance_h":1e-9}
+ ]
+}
