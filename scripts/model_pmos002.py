@@ -102,24 +102,31 @@ def _integrated_cgd_charge(vdg_v,p):
     magnitude=p["cgd_floor_f"]*x+nonlinear
     return math.copysign(magnitude,vdg_v)
 
+def _cds_from_vds(vds_v,p):
+    return p["cds_floor_f"]+p["cds0_f"]/(1+abs(vds_v)/p["cds_vj_v"])**p["cds_exponent"]
+
+def _integrated_cds_charge(vds_v,p):
+    """Odd extension of integral Cds(V) dV from zero to Vds; coulombs."""
+    x=abs(vds_v); vj=p["cds_vj_v"]; exponent=p["cds_exponent"]
+    base=1+x/vj
+    if abs(exponent-1.0)<1e-10:
+        nonlinear=p["cds0_f"]*vj*math.log(base)
+    else:
+        nonlinear=p["cds0_f"]*vj*(base**(1-exponent)-1)/(1-exponent)
+    return math.copysign(p["cds_floor_f"]*x+nonlinear,vds_v)
+
 def terminal_charges(vgs_v,vds_v,vs_v=0.0,params=None):
-    """Three-terminal charges (Qg,Qd,Qs), with Qg+Qd+Qs exactly zero."""
-    p=parameters(params)
-    vgs=vgs_v-vs_v
-    vdg=vds_v-vgs_v
-    qgs=p["cgs_f"]*vgs
-    qgd=-_integrated_cgd_charge(vdg,p)
-    qg=qgs+qgd
-    qd=-qgd
-    qs=-qgs
+    """Three-terminal charge partition with Qg+Qd+Qs exactly zero."""
+    p=parameters(params); vgs=vgs_v-vs_v; vdg=vds_v-vgs_v
+    qgs=p["cgs_f"]*vgs; qgd=-_integrated_cgd_charge(vdg,p)
+    qds=_integrated_cds_charge(vds_v-vs_v,p)
+    qg=qgs+qgd; qd=-qgd+qds; qs=-qgs-qds
     return {"qg_c":qg,"qd_c":qd,"qs_c":qs}
 
 def capacitances(vds_v,params=None,vgs_v=0.0):
-    p=parameters(params)
-    cgd=_cgd_from_vdg(vds_v-vgs_v,p)
-    # Small-signal proxies under the declared grounded-terminal convention.
-    return {"cgs_f":p["cgs_f"],"cgd_f":cgd,
-            "ciss_f":p["cgs_f"]+cgd,"crss_f":cgd,"coss_f":cgd}
+    p=parameters(params); cgd=_cgd_from_vdg(vds_v-vgs_v,p); cds=_cds_from_vds(vds_v,p)
+    return {"cgs_f":p["cgs_f"],"cgd_f":cgd,"cds_f":cds,
+            "ciss_f":p["cgs_f"]+cgd,"crss_f":cgd,"coss_f":cgd+cds}
 
 def gate_charge_path(points,params=None):
     """Return incremental gate charge along [(Vgs,Vds), ...] path samples."""
