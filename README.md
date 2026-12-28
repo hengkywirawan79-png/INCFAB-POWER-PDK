@@ -130,3 +130,20 @@ python -m unittest discover -s tests -v
 ```
 
 The fitted square-law VTO/beta trends are empirical candidates, not direct ngspice VDMOS temperature coefficients. Use measured silicon data at three or more controlled temperatures where possible. This script does not alter model cards or qualify a device.
+
+
+## Temperature-corner VDMOS candidate library
+- `scripts/generate_temperature_corners.py`: renders independently selectable ngspice library sections from complete, explicitly reviewed parameter sets at multiple temperatures.
+- `tests/test_generate_temperature_corners.py`: checks section generation, duplicate/insufficient corners and review gating.
+- `data/temperature_corner.schema.md`: documents the configuration and selection syntax.
+- `data/example_synthetic_temperature_corners.json`: synthetic software fixture only; values are not measured or calibrated.
+
+Run after replacing the example values with independently reviewed device-specific parameter sets:
+```sh
+python scripts/generate_temperature_corners.py data/example_synthetic_temperature_corners.json --out generated/incfab_temperature_corners.lib
+```
+
+Select one section in a netlist with `.lib "generated/incfab_temperature_corners.lib" T25`. The generator does not interpolate temperatures, convert square-law fit results into VDMOS parameters, or qualify a device. Every corner requires independent measured-data validation. Synthetic example approval is solely a test fixture and is not real engineering approval.
+
+## Regression environment correction
+ngspice smoke-test netlists now select the named model-library section explicitly using `.lib "models/incfab_power_si_60v.lib" INCFAB_POWER_SI_60V`, rather than treating a sectioned library as a plain include.
