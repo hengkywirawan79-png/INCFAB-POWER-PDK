@@ -16,7 +16,7 @@ DEFAULTS = {
     "gate_on_time_s": 0.5e-6, "gate_off_time_s": 5e-6,
     "diode_forward_v": 0.8, "diode_resistance_ohm": 0.05,
     "ambient_c": 25.0, "thermal_rth_c_per_w": 1.0,
-    "thermal_tau_s": 1e-3, "initial_vgs_v": 0.0,
+    "thermal_tau_s": 1e-3, "thermal_branches": null, "initial_vgs_v": 0.0,
     "initial_vds_v": 24.0, "initial_inductor_current_a": 0.0
 }
 
@@ -44,14 +44,14 @@ def simulate(config=None, device_parameters=None):
     dt = c["time_step_s"]
     count = int(math.ceil(c["stop_time_s"] / dt))
     vgs, vds = c["initial_vgs_v"], c["initial_vds_v"]
-    il, theta = c["initial_inductor_current_a"], 0.0
+    il = c["initial_inductor_current_a"]\n    branches=c["thermal_branches"] or [{"rth_c_per_w":c["thermal_rth_c_per_w"],"tau_s":c["thermal_tau_s"]}]\n    theta_branches=[0.0 for _ in branches]
     rows = []
     channel_energy = diode_energy = load_energy = bus_energy = 0.0
     prev = None
     for k in range(count + 1):
         t = min(k * dt, c["stop_time_s"])
         drive = c["gate_drive_on_v"] if c["gate_on_time_s"] <= t < c["gate_off_time_s"] else c["gate_drive_off_v"]
-        temp = c["ambient_c"] + theta
+        temp = c["ambient_c"] + sum(theta_branches)
         step = solve_charge_step(
             vgs, vds, dt, drive, c["gate_resistance_ohm"], il, temp,
             diode_clamp_v=c["bus_voltage_v"] + c["diode_forward_v"],
@@ -99,7 +99,7 @@ def simulate(config=None, device_parameters=None):
         "bus_input_energy_j":bus_energy,
         "peak_vds_v":max(r["vds_v"] for r in rows),
         "peak_inductor_current_a":max(r["inductor_current_a"] for r in rows),
-        "peak_temperature_c":max(r["temperature_c"] for r in rows),
+        "peak_temperature_c":max(r["temperature_c"] for r in rows),\n        "thermal_network":branches,\n        "peak_thermal_branch_rises_c":[max(r.get("thermal_branch_rises_c",[0.0]*len(branches))[j] for r in rows) for j in range(len(branches))],
         "max_abs_charge_residual_c":max(max(abs(r["gate_residual_c"]),abs(r["drain_residual_c"])) for r in rows),
         "energy_balance_status":"diagnostic_only; omitted parasitic, stored-energy and thermal-boundary terms"
     }
