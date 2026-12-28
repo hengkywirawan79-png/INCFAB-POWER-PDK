@@ -37,7 +37,17 @@ def simulate(config=None,device_parameters=None):
   if not diode_on: qrr*=math.exp(-dt/c["diode_recovery_tau_s"])
   id_total=ids+irr
   dvgs=ig/max(cgate,1e-15)
-  dvds=(il-id_total-idio)/c["drain_source_capacitance_f"]
+  # Implicit drain-node update stabilizes the stiff freewheel-diode RC branch.
+  c_over_dt=c["drain_source_capacitance_f"]/dt
+  v_clamp=c["bus_voltage_v"]+c["diode_forward_v"]
+  v_free=vds+(il-id_total)*dt/c["drain_source_capacitance_f"]
+  if v_free<=v_clamp:
+   vds_next=max(0.0,v_free)
+   idio_next=0.0
+  else:
+   g_d=1.0/max(c["diode_series_ohm"],1e-12)
+   vds_next=(il-id_total+c_over_dt*vds+g_d*v_clamp)/(c_over_dt+g_d)
+   idio_next=max(0.0,(vds_next-v_clamp)*g_d)
   dil=(c["bus_voltage_v"]-vds-c["load_resistance_ohm"]*il)/c["inductance_h"]
   power=max(0.0,ids*max(vds,0.0))
   if k>0:
@@ -50,11 +60,11 @@ def simulate(config=None,device_parameters=None):
   rows.append(row); previous_row=row; previous_power=power
   if k<n:
    vgs=max(-5.0,min(20.0,vgs+dvgs*dt))
-   vds=max(0.0,min(c["bus_voltage_v"]+100.0,vds+dvds*dt))
+   vds=vds_next
    il=max(0.0,il+dil*dt)
  return {"status":"reduced_order_self_consistent_circuit_candidate",
  "assumptions":["lumped Cds and gate capacitance","piecewise resistive freewheel diode","simplified stored-charge reverse recovery","one-pole thermal response","explicit Euler integration; validate timestep convergence"],
- "points":rows,"load_energy_j":energy,"peak_drain_voltage_v":max(x["vds_v"] for x in rows),
+ "points":rows,"channel_energy_j":energy,"load_energy_j":energy,"peak_drain_voltage_v":max(x["vds_v"] for x in rows),
  "peak_inductor_current_a":max(x["inductor_current_a"] for x in rows),
  "peak_device_power_w":max(x["power_w"] for x in rows),"peak_temperature_c":max(x["temperature_c"] for x in rows)}
 def main():
