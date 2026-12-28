@@ -399,3 +399,20 @@ python -m unittest discover -s tests -v
 ```
 
 This produces empirical candidate curve parameters and residuals. Capacitance bias protocol, terminal definitions, fixture parasitics and de-embedding must be recorded. The grid is bounded/discrete and parameter correlations can limit identifiability. No model-card update, silicon validation or qualification is implied.
+
+
+## Milestone 35 — PMOS-002 reverse-recovery measurement extraction
+- `scripts/extract_pmos002_reverse_recovery.py`: calculates captured-window Qrr by trapezoidal integration, peak reverse current, time-to-peak, exponential-tail tau candidate and optional temperature slopes.
+- `tests/test_extract_pmos002_reverse_recovery.py`: synthetic test coverage for integration, tail fitting, temperature trends and CSV parsing.
+- `data/pmos002_reverse_recovery.schema.md`: defines trace input and interpretation.
+- `data/example_synthetic_pmos002_reverse_recovery.csv`: synthetic waveform fixture only.
+
+CSV input columns: `event_id,temperature_c,time_s,reverse_current_a`; reverse current is positive magnitude.
+
+Run:
+```sh
+python scripts/extract_pmos002_reverse_recovery.py measured_rr.csv --out pmos002_reverse_recovery_report.json
+python -m unittest discover -s tests -v
+```
+
+Qrr and exponential-tail time constant are phenomenological, window- and test-condition-dependent metrics. They do not identify carrier lifetime or uniquely map into the Milestone 26 one-state reservoir. Preserve raw data and document forward current, commutation slew, reverse voltage, temperature, fixture and bandwidth. No physical calibration or qualification is claimed.
