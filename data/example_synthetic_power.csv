@@ -1,0 +1,17 @@
+measurement_type,voltage_v,current_a,capacitance_f,time_s,gate_voltage_v,gate_charge_c,temperature_c
+rds_on,0.08,10,,,,,25
+rds_on,0.16,20,,,,,25
+ciss,0, ,2.2e-9,,,,25
+ciss,10, ,1.8e-9,,,,25
+coss,0, ,1.1e-9,,,,25
+coss,10, ,0.45e-9,,,,25
+crss,0, ,0.35e-9,,,,25
+crss,10, ,0.08e-9,,,,25
+gate_charge,,,,,0,0,25
+gate_charge,,,,,4,5e-9,25
+gate_charge,,,,,6,12e-9,25
+gate_charge,,,,,9,25e-9,25
+diode_forward,0.8,1,,,,,25
+diode_forward,0.95,5,,,,,25
+diode_reverse_recovery,,,,-1e-7,,,,25
+diode_reverse_recovery,,,-,-5e-8,,,,25
