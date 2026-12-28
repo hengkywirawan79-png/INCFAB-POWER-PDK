@@ -1,5 +1,5 @@
 * Three-terminal research subcircuit: D G S
 * Generic VDMOS core. Values are illustrative, not silicon-calibrated.
 .subckt INCFAB_NMOS_60V D G S
-MPOWER D G S S INCFAB_NMOS_60V
+MPOWER D G S S INCFAB_VDMOS_CORE
 .ends INCFAB_NMOS_60V
