@@ -1,0 +1,10 @@
+* INCFAB POWER-SI 60V research model library
+* UNCALIBRATED illustrative parameters; not a foundry model.
+.lib INCFAB_POWER_SI_60V
+.param VTH=3.0 KP=8 RDS_EXT=0.015 RG=2 RS=0.002 RD=0.002
+* Simple Level-1 MOS core used only as a behavioral approximation.
+.model INCFAB_NMOS_CORE NMOS (LEVEL=1 VTO={VTH} KP={KP} LAMBDA=0.02
++ CGSO=1e-9 CGDO=1e-9 CGBO=1e-10)
+* Body diode approximation. BV and current scale are illustrative.
+.model INCFAB_BODY_D D (IS=1e-8 N=1.6 RS=0.01 BV=65 IBV=1e-5 CJO=2e-9 M=0.5)
+.ends INCFAB_POWER_SI_60V
