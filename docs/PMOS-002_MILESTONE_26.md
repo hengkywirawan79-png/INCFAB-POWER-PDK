@@ -5,7 +5,7 @@
 - `tests/test_simulate_pmos002_m26.py`: recovery accumulation/decay, implicit inductor, energy residual and integrated smoke tests.
 
 ## Reverse-recovery approximation
-While the freewheel diode conducts, stored charge is accumulated as a simple current-time integral. Once forward current ceases, the model emits `Irr = Qrr/tau` and decays charge exponentially. This is a phenomenological one-state approximation; it does not solve semiconductor carrier transport, lifetime, temperature dependence, softness or recovery waveform physics. The configuration parameter `recovery_charge_per_amp_s` is retained as an explicit calibration placeholder; the current integration currently accumulates measured/model diode current times timestep.
+While the freewheel diode conducts, stored charge is accumulated as a simple current-time integral. Once forward current ceases, the model emits `Irr = Qrr/tau` and decays charge exponentially. This is a phenomenological one-state approximation; it does not solve semiconductor carrier transport, lifetime, temperature dependence, softness or recovery waveform physics. Stored charge is accumulated as diode current multiplied by timestep. The recovery time constant controls the exponential extraction rate.
 
 ## Inductor update
 The inductor state uses backward Euler:
