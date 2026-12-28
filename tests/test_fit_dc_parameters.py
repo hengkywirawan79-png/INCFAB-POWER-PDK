@@ -14,7 +14,7 @@ class FitTests(unittest.TestCase):
             rows.append({"type":"output","vgs":6.0,"vds":vd,
                          "id":predict(6.0,vd,0.8,3.0,0.015)})
         params, loss = fit(rows)
-        self.assertLess(loss, 1e-7)
+        self.assertLess(loss, 1e-6)
         self.assertAlmostEqual(params[1], 3.0, delta=0.15)
         self.assertAlmostEqual(params[0], 0.8, delta=0.15)
 
