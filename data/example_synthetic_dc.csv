@@ -1,0 +1,13 @@
+measurement_type,vgs_v,vds_v,id_a
+transfer,2.5,10,0.0000
+transfer,3.0,10,0.0000
+transfer,3.5,10,0.1600
+transfer,4.0,10,0.4000
+transfer,4.5,10,0.7200
+transfer,5.0,10,1.1200
+output,6.0,0.5,0.2200
+output,6.0,1.0,0.4000
+output,6.0,2.0,0.6400
+output,6.0,4.0,0.7200
+output,6.0,6.0,0.7600
+output,6.0,8.0,0.8000
