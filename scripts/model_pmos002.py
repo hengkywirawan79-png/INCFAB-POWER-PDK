@@ -38,9 +38,11 @@ def validate(p):
     for k in ("beta_ref_a_per_v2","r_drift_ohm","cgs_f","cgd0_f",
               "cgd_vj_v","diode_is_a","diode_ideality","diode_series_ohm"):
         _positive(k,p[k],allow_zero=(k in ("r_drift_ohm","diode_series_ohm")))
-    for k in ("cgd_floor_f",):
+    for k in ("cgd_floor_f","cds_floor_f"):
         _positive(k,p[k],allow_zero=True)
-    if p["cgd_exponent"] < 0 or p["mobility_temp_exponent"] < 0:
+    for k in ("cds0_f","cds_vj_v"):
+        _positive(k,p[k])
+    if min(p["cgd_exponent"],p["cds_exponent"],p["mobility_temp_exponent"]) < 0:
         raise ValueError("capacitance and mobility exponents must be non-negative")
     if p["reference_temp_c"] <= -273.15:
         raise ValueError("reference temperature is below absolute zero")
