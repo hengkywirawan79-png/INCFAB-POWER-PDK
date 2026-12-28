@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "corners": [
+    {
+      "corner_name": "T25",
+      "temperature_c": 25,
+      "model_name": "INCFAB_SYNTH_T25",
+      "parameters": {
+        "VTO": 3,
+        "KP": 8,
+        "RD": 0.015,
+        "RS": 0.002,
+        "RG": 2,
+        "CGS": 2e-9,
+        "CGDMAX": 1e-9,
+        "CGDMIN": 5e-11,
+        "A": 0.5,
+        "IS": 1e-8,
+        "N": 1.6,
+        "CJO": 2e-9,
+        "M": 0.5,
+        "VJ": 0.7,
+        "BV": 65,
+        "IBV": 0.00001,
+        "TT": 5e-8,
+        "TNOM": 25
+      },
+      "provenance": {
+        "device_id": "SYNTHETIC-EXAMPLE-ONLY",
+        "data_status": "synthetic",
+        "source": "illustrative software fixture"
+      },
+      "approval": "engineering_reviewed"
+    },
+    {
+      "corner_name": "T125",
+      "temperature_c": 125,
+      "model_name": "INCFAB_SYNTH_T125",
+      "parameters": {
+        "VTO": 2.8,
+        "KP": 5.5,
+        "RD": 0.015,
+        "RS": 0.002,
+        "RG": 2,
+        "CGS": 2e-9,
+        "CGDMAX": 1e-9,
+        "CGDMIN": 5e-11,
+        "A": 0.5,
+        "IS": 1e-8,
+        "N": 1.6,
+        "CJO": 2e-9,
+        "M": 0.5,
+        "VJ": 0.7,
+        "BV": 65,
+        "IBV": 0.00001,
+        "TT": 5e-8,
+        "TNOM": 125
+      },
+      "provenance": {
+        "device_id": "SYNTHETIC-EXAMPLE-ONLY",
+        "data_status": "synthetic",
+        "source": "illustrative software fixture"
+      },
+      "approval": "engineering_reviewed"
+    }
+  ]
+}
