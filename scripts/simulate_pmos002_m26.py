@@ -22,7 +22,7 @@ def validate_config(user):
  for k in ("time_step_s","stop_time_s","inductance_h","gate_resistance_ohm",
            "diode_resistance_ohm","recovery_tau_s","thermal_tau_s"):
   if not math.isfinite(c[k]) or c[k]<=0: raise ValueError(k+" must be finite and positive")
- for k in ("load_resistance_ohm","recovery_charge_per_amp_s","thermal_rth_c_per_w"):
+ for k in ("load_resistance_ohm","thermal_rth_c_per_w"):
   if not math.isfinite(c[k]) or c[k]<0: raise ValueError(k+" must be finite and non-negative")
  if c["stop_time_s"]<=0 or c["bus_voltage_v"]<0: raise ValueError("invalid stop time or bus voltage")
  if c["gate_off_time_s"]<=c["gate_on_time_s"]: raise ValueError("gate off must follow gate on")
