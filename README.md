@@ -33,5 +33,20 @@ Install ngspice and run `sh scripts/run_regression.sh`.
 ## Qualification boundary
 No measured silicon calibration is included in this repository. No verified DRC/LVS, PEX, process recipe, SOA, thermal/reliability qualification or fabrication data is included.
 
+
+
+## v0.7 empirical power-curve fitting
+- `scripts/fit_power_curves.py`: fits empirical Ciss/Coss/Crss voltage curves with a bounded power-law model and estimates body-diode IS/N from forward I-V points at one temperature.
+- `tests/test_fit_power_curves.py`: synthetic recovery, temperature-consistency and fixture integration tests.
+- `data/power_curve_fit.schema.md`: input requirements, methods and mapping limitations.
+
+Run:
+```sh
+python scripts/fit_power_curves.py data/example_synthetic_power.csv --out power_curve_fit.json
+python -m unittest discover -s tests -v
+```
+
+These are empirical candidate fits, not validated compact-model parameters. Ciss/Coss/Crss can contain overlapping device capacitances and must not be blindly mapped to CJO. Diode IS/N fitting excludes series resistance and high-current effects. The checked-in fixture is synthetic. No measured silicon calibration or qualification is claimed.
+
 ## License
 Apache-2.0 for original repository contents.
