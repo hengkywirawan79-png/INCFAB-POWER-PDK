@@ -227,3 +227,10 @@ This is not a self-consistent switching circuit simulation: VDS(t) is prescribed
 - `docs/PMOS-002_CIRCUIT_SIMULATION.md`: topology, equations, assumptions and validation requirements.
 
 This remains a reduced-order behavioral experiment. It uses explicit Euler, lumped Cds, approximate gate capacitance, a piecewise diode and simplified reverse recovery. No ngspice correlation or measured-data validation is claimed. Run timestep-convergence and energy-balance checks before extending its use.
+
+## Milestone 22 — PMOS-002 timestep-convergence analysis
+- `scripts/analyze_pmos002_convergence.py`: reruns the reduced circuit solver at successively halved time steps and compares channel energy, peak drain voltage, peak inductor current, peak device power and peak modeled temperature.
+- `tests/test_analyze_pmos002_convergence.py`: tests refinement levels, reported metrics and input validation.
+- `docs/PMOS-002_NUMERICAL_CONVERGENCE.md`: report schema, interpretation and limitations.
+
+The optional tolerance is only a numerical sensitivity screen. It does not establish physical accuracy, energy conservation, ngspice agreement or device qualification. Explicit solver clipping and simplified device physics can still produce converged but physically incorrect results.
