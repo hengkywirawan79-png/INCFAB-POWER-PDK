@@ -180,3 +180,10 @@ python -m unittest discover -s tests -v
 ```
 
 The optional NRMSE threshold is a user-reviewed numerical screen, not an industry acceptance limit. Match measured and simulated values only under equivalent documented test conditions. This scorecard does not align waveforms, propagate uncertainty, fit parameters, update model cards or establish device qualification. Example values are synthetic, not measured silicon.
+
+## Milestone 16 — power MOSFET architecture register
+- `docs/POWER_MOSFET_ARCHITECTURE_REGISTER.md`: compares planar vertical DMOS, trench-gate, shielded-gate trench, superjunction, LDMOS and split-/multi-gate concepts, including process reuse, risks and evidence gates.
+- `data/power_mosfet_architecture_register.yaml`: machine-readable architecture register.
+- Baseline decision: retain the existing VDMOS model as the planar vertical DMOS reference; treat LDMOS as a separate integrated-power branch. No alternative architecture is claimed to be fabricated or validated.
+
+The register is conceptual. Qualitative trade-offs are not measured performance results. A candidate must progress through process review, physics-based simulation, test-structure review, measured silicon characterization and held-out compact-model validation before it can be considered for a PDK candidate. The 60 V label remains a project target, not a verified breakdown rating.
