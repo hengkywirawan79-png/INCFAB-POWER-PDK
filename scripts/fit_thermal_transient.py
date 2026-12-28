@@ -25,7 +25,7 @@ def load(path):
 
 def fit(rows):
     if len(rows)<4: raise ValueError("At least four transient samples are required")
-    rows=sorted(rows)
+    rows=list(rows)
     if rows[0][0]<0 or any(b[0]<=a[0] for a,b in zip(rows,rows[1:])):
         raise ValueError("time_s must be non-negative and strictly increasing")
     powers={round(p,12) for _,_,p in rows}
