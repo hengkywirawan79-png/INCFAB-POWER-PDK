@@ -365,3 +365,20 @@ python -m unittest discover -s tests -v
 ```
 
 The example targets are illustrative, not measured. This is analytical sensitivity screening and discrete candidate selection—not ngspice transient optimization, measured-data calibration, unique parameter identification or physical validation. Eoss and peak-VDS outputs are explicitly quasi-static/first-order proxies.
+
+
+## Milestone 33 — PMOS-002 measured DC parameter extraction
+- `scripts/extract_pmos002_dc.py`: performs bounded exhaustive grid extraction of threshold voltage, beta and drift resistance from measured DC observations.
+- `tests/test_extract_pmos002_dc.py`: tests parameter recovery on synthetic data, profile reporting, invalid input and grid limits.
+- `data/pmos002_dc_extraction.schema.md`: documents measurement columns, configuration and interpretation.
+- `data/example_pmos002_dc_extraction.json`: example candidate grid only.
+
+Input CSV columns: `vgs_v,vds_v,temp_c,id_measured_a`.
+
+Run:
+```sh
+python scripts/extract_pmos002_dc.py measured_dc.csv data/example_pmos002_dc_extraction.json --out pmos002_dc_extraction.json
+python -m unittest discover -s tests -v
+```
+
+The extractor fits the analytical Python DC surrogate, not the ngspice behavioral subcircuit or VDMOS card. The reported profile ranges are discrete-grid sensitivity indicators, not statistical confidence intervals. Use traceable measured data, document fixture and test conditions, and validate on held-out curves. No automatic model-card update, silicon accuracy or device qualification is implied. Unit-test data are synthetic.
