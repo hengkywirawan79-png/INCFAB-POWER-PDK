@@ -293,3 +293,17 @@ python -m unittest discover -s tests -v
 ```
 
 Convergence is numerical consistency under timestep refinement only; it does not establish physical accuracy, complete energy conservation, ngspice agreement or silicon correlation.
+
+
+## Milestone 28 — waveform energy ledger
+- `scripts/analyze_pmos002_energy_ledger.py`: integrates synchronized bus, gate-driver, channel, diode and load powers; computes inductor magnetic-energy change and output/gate charge-path integrals.
+- `tests/test_analyze_pmos002_energy_ledger.py`: tests power integration, inductor energy, input validation and report fields.
+- `data/pmos002_energy_ledger.schema.md`: defines required waveform columns, units and sign conventions.
+
+Run:
+```sh
+python scripts/analyze_pmos002_energy_ledger.py switching_waveforms.csv --inductance-h 100e-6
+python -m unittest discover -s tests -v
+```
+
+The output is an energy-accounting diagnostic, not a closed energy-conservation proof. The output/gate charge path integrals are not guaranteed to equal absolute stored energy for a nonlinear multi-terminal device. All input waveforms must be synchronized and use documented sign conventions.
