@@ -80,3 +80,20 @@ python -m unittest discover -s tests -v
 ```
 
 Energy is integrated only over the user-supplied window. This tool does not deskew probes, de-embed parasitics, infer standardized Eon/Eoff or establish SOA/reliability. Synthetic waveforms are not measured device data.
+
+
+## Double-pulse switching testbench
+- `testbenches/double_pulse.cir`: two-pulse inductive switching stimulus for observing turn-on and turn-off behavior with the baseline illustrative VDMOS model.
+- `scripts/run_regression.sh` now includes the double-pulse netlist in the ngspice smoke-test sequence.
+
+Run:
+```sh
+ngspice -b testbenches/double_pulse.cir
+# or run all netlists
+sh scripts/run_regression.sh
+```
+
+The 12 V, 100 uH and gate-drive values are simulation stimuli only. This netlist is not a standardized double-pulse test procedure and does not establish switching ratings, SOA, avalanche capability or device qualification. Use calibrated hardware measurements and a documented test fixture for physical characterization.
+
+## CI corrections
+The Python workflow exposed four test issues in the earlier switching/thermal commits: an overestimated expected energy integral, an over-strict numerical fit tolerance, a thermal input-order validation bug and an incorrectly escaped ngspice current parser expression. These have been corrected in subsequent commits; confirm the newest workflow run before treating the suite as passing.
