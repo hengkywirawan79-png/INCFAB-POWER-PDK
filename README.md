@@ -210,3 +210,12 @@ This is an uncalibrated analytical behavioral candidate, not a geometry-derived 
 - `docs/PMOS-002_ELECTRICAL_MODEL.md`: records the equations and remaining model limitations.
 
 The charge partition conserves total terminal charge by construction, but it is not a fully physical compact model. Coss remains a Cgd-only proxy; reverse recovery, avalanche, electrothermal feedback and ngspice transient validation remain open.
+
+## Milestone 20 — PMOS-002 dynamic switching experiment
+- `scripts/simulate_pmos002_transient.py`: implicit gate-charge transient driven through a gate resistor, prescribed VDS commutation trajectory, power/energy reporting and a simple first-order thermal state.
+- `reverse_recovery_pulse()`: exponential Qrr waveform-shape helper for sensitivity experiments.
+- `tests/test_simulate_pmos002_transient.py`: gate-drive, prescribed trajectory, energy, gate-resistance and Qrr-decay tests.
+- `data/example_pmos002_transient.json`: illustrative simulation input.
+- `docs/PMOS-002_DYNAMIC_SWITCHING.md`: governing assumptions and limitations.
+
+This is not a self-consistent switching circuit simulation: VDS(t) is prescribed and load current is not solved. Qrr is a pulse-shape helper, not a carrier-storage diode model. Thermal response is simplified and not fully coupled into the electrical solution. Example values are synthetic.
