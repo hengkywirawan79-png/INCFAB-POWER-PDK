@@ -1,0 +1,10 @@
+* Inductive switching smoke test; parameters are not device ratings.
+.include ../models/incfab_power_si_60v.lib
+.include ../models/incfab_power_si_60v.subckt
+VDD bus 0 12
+LLOAD bus D 100u
+RLOAD bus D 1m
+VG G 0 PULSE(0 10 1u 20n 20n 2u 5u)
+XQ D G 0 INCFAB_NMOS_60V
+.tran 10n 15u
+.end
