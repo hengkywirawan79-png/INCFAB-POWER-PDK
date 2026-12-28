@@ -3,8 +3,7 @@
 
 Expected vector order from the reference deck:
 time, v(dmon), i(vdsense), v(g), i(vdrv)
-The drain-current sense source is oriented D -> DMON, so ngspice's
-voltage-source current sign is reversed relative to positive device ID.
+The drain-current sense source is oriented D -> DMON, the same direction as positive device drain current.
 """
 from __future__ import annotations
 import argparse, csv, math
@@ -42,7 +41,7 @@ def convert(input_path, output_path, source="ngspice"):
           "data_source":source,
           "time_s":vals[indices["time_s"]],
           "vds_v":vals[indices["vds_v"]],
-          "id_a":-vals[indices["sense_i"]] if source=="ngspice" else vals[indices["sense_i"]],
+          "id_a":vals[indices["sense_i"]],
           "vgs_v":vals[indices["vgs_v"]],
         })
     if len(rows)<3: raise ValueError("at least three waveform samples are required")
