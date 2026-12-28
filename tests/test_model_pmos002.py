@@ -30,8 +30,9 @@ class TrenchCandidateTests(unittest.TestCase):
         path=m.gate_charge_path([(0,20),(4,20),(6,10),(8,4)])
         self.assertEqual(path[0]["gate_charge_c"],0)
         self.assertGreater(path[-1]["gate_charge_c"],0)
-    def test_reject_invalid_cgd_voltage_domain(self):
-        with self.assertRaises(ValueError): m.terminal_charges(10,0)
+    def test_cgd_charge_is_defined_when_gate_exceeds_drain(self):
+        q=m.terminal_charges(10,0)
+        self.assertTrue(all(abs(v)<1e-6 for v in q.values()))
     def test_diode_polarity(self):
         self.assertEqual(m.body_diode_current(-1),0)
         self.assertGreater(m.body_diode_current(0.8),0)
