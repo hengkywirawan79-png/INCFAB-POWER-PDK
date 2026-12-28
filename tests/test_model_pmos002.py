@@ -27,7 +27,7 @@ class TrenchCandidateTests(unittest.TestCase):
         c=m.capacitances(12,vgs_v=4)["ciss_f"]
         self.assertAlmostEqual((q1-q0)/(2*dv),c,delta=c*1e-5)
     def test_gate_charge_path_starts_at_zero_and_changes(self):
-        path=m.gate_charge_path([(0,20),(4,20),(6,10),(8,2)])
+        path=m.gate_charge_path([(0,20),(4,20),(6,10),(8,4)])
         self.assertEqual(path[0]["gate_charge_c"],0)
         self.assertGreater(path[-1]["gate_charge_c"],0)
     def test_reject_invalid_cgd_voltage_domain(self):
