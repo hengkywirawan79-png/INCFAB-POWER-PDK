@@ -2,7 +2,7 @@
 * Illustrative 12 V / 100 uH setup only; NOT a device rating or qualification.
 * First pulse builds inductor current; off interval allows freewheel;
 * second pulse provides a repeatable turn-on/turn-off observation window.
-.include models/incfab_power_si_60v.lib
+.lib "models/incfab_power_si_60v.lib" INCFAB_POWER_SI_60V
 .include models/incfab_power_si_60v.subckt
 
 VDD bus 0 12
