@@ -2,7 +2,7 @@
 * Generic ngspice VDMOS model. ALL VALUES ARE ILLUSTRATIVE AND UNCALIBRATED.
 * 60 V is a project target label, NOT a guaranteed breakdown rating.
 .lib INCFAB_POWER_SI_60V
-.model INCFAB_NMOS_60V VDMOS (
+.model INCFAB_VDMOS_CORE VDMOS (
 + VTO=3.0 KP=8
 + RD=15m RS=2m RG=2
 + CGS=2n CGDMAX=1n CGDMIN=50p A=0.5
@@ -12,4 +12,4 @@
 +)
 * Separate illustrative diode for the inductive-load freewheel test only.
 .model INCFAB_FREEWHEEL_D D (IS=1n N=1.5 RS=20m CJO=1n M=0.5 TT=50n)
-.ends INCFAB_POWER_SI_60V
+.endl INCFAB_POWER_SI_60V
