@@ -10,5 +10,7 @@ DFREE D bus INCFAB_FREEWHEEL_D
 VDRV drv 0 PULSE(0 10 1u 20n 20n 2u 5u)
 RGATE drv G 5
 XQ D G 0 INCFAB_NMOS_60V
-.tran 10n 20u
+.control
+tran 10n 20u
+.endc
 .end
