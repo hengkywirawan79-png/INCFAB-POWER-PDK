@@ -1,0 +1,11 @@
+* DC transfer smoke test (illustrative model)
+.include ../models/incfab_power_si_60v.lib
+.include ../models/incfab_power_si_60v.subckt
+VDS D 0 1
+VGS G 0 0
+XQ D G 0 INCFAB_NMOS_60V
+.control
+dc VGS 0 10 0.1
+print -i(VDS)
+.endc
+.end
