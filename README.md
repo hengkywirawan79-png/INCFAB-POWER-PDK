@@ -165,3 +165,18 @@ Pair measured and simulated traces only when bus voltage, load current, gate dri
 
 ## ngspice transient batch-mode fix
 The inductive switching and double-pulse netlists execute `tran` from explicit `.control` blocks for batch-mode compatibility. This addresses the CI failure where standalone `.tran` directives were not executed by the configured smoke-test command.
+
+## Milestone 15 — compact-model validation scorecard
+- `scripts/validate_model_scorecard.py`: compares paired measured/simulated scalar observations and reports MAE, RMSE, maximum absolute error, MAPE and NRMSE.
+- `tests/test_validate_model_scorecard.py`: covers error calculations, optional threshold evaluation, zero-span handling, duplicate observations and mixed-unit rejection.
+- `data/model_validation_scorecard.schema.md`: documents the input contract and limitations.
+- `data/example_synthetic_model_validation.csv`: synthetic example only.
+
+Run:
+```sh
+python scripts/validate_model_scorecard.py data/example_synthetic_model_validation.csv --out model_validation_scorecard.json
+python scripts/validate_model_scorecard.py data/example_synthetic_model_validation.csv --max-nrmse-pct 10
+python -m unittest discover -s tests -v
+```
+
+The optional NRMSE threshold is a user-reviewed numerical screen, not an industry acceptance limit. Match measured and simulated values only under equivalent documented test conditions. This scorecard does not align waveforms, propagate uncertainty, fit parameters, update model cards or establish device qualification. Example values are synthetic, not measured silicon.
