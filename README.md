@@ -115,3 +115,18 @@ python -m unittest discover -s tests -v
 ```
 
 This milestone computes a thermal response from supplied power; it does not yet solve closed-loop electrical-temperature feedback in ngspice. Foster parameters must be measured for the actual device/package and mounting boundary conditions. The scalar result is not an SOA, junction-temperature or safety rating.
+
+
+## Temperature-resolved DC extraction
+- `scripts/fit_dc_temperature.py`: fits square-law DC candidates independently at each temperature, then estimates linear VTO and beta trends.
+- `tests/test_fit_dc_temperature.py`: tests multi-temperature extraction, linear trend calculation and single-temperature rejection.
+- `data/dc_temperature.schema.md`: specifies transfer/output measurements with a temperature column.
+- `data/example_synthetic_dc_temperature.csv`: synthetic two-temperature fixture for software testing only.
+
+Run:
+```sh
+python scripts/fit_dc_temperature.py data/example_synthetic_dc_temperature.csv --out dc_temperature_report.json
+python -m unittest discover -s tests -v
+```
+
+The fitted square-law VTO/beta trends are empirical candidates, not direct ngspice VDMOS temperature coefficients. Use measured silicon data at three or more controlled temperatures where possible. This script does not alter model cards or qualify a device.
