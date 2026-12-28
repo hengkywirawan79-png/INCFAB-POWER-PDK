@@ -1,0 +1,11 @@
+* DC output-characteristic smoke test
+.include models/incfab_power_si_60v.lib
+.include models/incfab_power_si_60v.subckt
+VDS D 0 0
+VGS G 0 5
+XQ D G 0 INCFAB_NMOS_60V
+.control
+dc VDS 0 10 0.1
+print -i(VDS)
+.endc
+.end
