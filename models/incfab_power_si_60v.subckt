@@ -1,0 +1,9 @@
+* Three-terminal behavioral research subcircuit: D G S
+* NOTE: simplified low-order model, not accurate for switching loss,
+* avalanche, reverse recovery, electrothermal behavior, or breakdown.
+.subckt INCFAB_NMOS_60V D G S
+R_D D DP {RD}
+R_S SP S {RS}
+MCORE DP G SP SP INCFAB_NMOS_CORE W=1000u L=2u
+DBODY SP DP INCFAB_BODY_D
+.ends INCFAB_NMOS_60V
