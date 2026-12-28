@@ -382,3 +382,20 @@ python -m unittest discover -s tests -v
 ```
 
 The extractor fits the analytical Python DC surrogate, not the ngspice behavioral subcircuit or VDMOS card. The reported profile ranges are discrete-grid sensitivity indicators, not statistical confidence intervals. Use traceable measured data, document fixture and test conditions, and validate on held-out curves. No automatic model-card update, silicon accuracy or device qualification is implied. Unit-test data are synthetic.
+
+
+## Milestone 34 — PMOS-002 nonlinear capacitance extraction
+- `scripts/fit_pmos002_capacitance.py`: fits separate empirical nonlinear Cgd(V) and Cds(V) curves using a bounded deterministic grid search.
+- `tests/test_fit_pmos002_capacitance.py`: tests synthetic curve fitting, separate curve handling and validation.
+- `data/pmos002_capacitance_fit.schema.md`: input schema and fit interpretation.
+- `data/example_pmos002_capacitance_fit.json`: example search bounds and grid configuration.
+
+CSV input columns: `curve,voltage_v,capacitance_f`; supported curve labels are `cgd` and `cds`.
+
+Run:
+```sh
+python scripts/fit_pmos002_capacitance.py measured_caps.csv --out pmos002_capacitance_fit.json
+python -m unittest discover -s tests -v
+```
+
+This produces empirical candidate curve parameters and residuals. Capacitance bias protocol, terminal definitions, fixture parasitics and de-embedding must be recorded. The grid is bounded/discrete and parameter correlations can limit identifiability. No model-card update, silicon validation or qualification is implied.
