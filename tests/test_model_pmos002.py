@@ -20,6 +20,18 @@ class TrenchCandidateTests(unittest.TestCase):
     def test_terminal_charge_conservation(self):
         q=m.terminal_charges(5,20)
         self.assertAlmostEqual(q["qg_c"]+q["qd_c"]+q["qs_c"],0.0,places=24)
+    def test_nonlinear_drain_source_charge_derivative(self):
+        dv=1e-4; p=m.parameters()
+        q1=m._integrated_cds_charge(10+dv,p); q0=m._integrated_cds_charge(10-dv,p)
+        c=m.capacitances(10)["cds_f"]
+        self.assertAlmostEqual((q1-q0)/(2*dv),c,delta=c*1e-6)
+    def test_output_capacitance_contains_independent_cds(self):
+        c=m.capacitances(10)
+        self.assertAlmostEqual(c["coss_f"],c["cgd_f"]+c["cds_f"])
+        self.assertGreater(c["coss_f"],c["cgd_f"])
+    def test_drain_source_charge_is_odd(self):
+        p=m.parameters()
+        self.assertAlmostEqual(m._integrated_cds_charge(5,p),-m._integrated_cds_charge(-5,p),places=24)
     def test_terminal_charge_matches_capacitance_derivative(self):
         dv=1e-5
         q1=m.terminal_charges(4+dv,12)["qg_c"]
