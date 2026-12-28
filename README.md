@@ -97,3 +97,21 @@ The 12 V, 100 uH and gate-drive values are simulation stimuli only. This netlist
 
 ## CI corrections
 The Python workflow exposed four test issues in the earlier switching/thermal commits: an overestimated expected energy integral, an over-strict numerical fit tolerance, a thermal input-order validation bug and an incorrectly escaped ngspice current parser expression. These have been corrected in subsequent commits; confirm the newest workflow run before treating the suite as passing.
+
+
+## Foster electrothermal response calculator
+- `scripts/calculate_electrothermal_response.py`: calculates junction-temperature rise from a sampled power waveform and a user-supplied multi-branch Foster thermal network.
+- `tests/test_calculate_electrothermal_response.py`: checks analytic one-pole response, multi-branch superposition and input validation.
+- `data/electrothermal_response.schema.md`: defines power-waveform and thermal-network formats.
+- `data/example_synthetic_power_waveform.csv` and `data/example_foster_thermal_network.json`: synthetic/example inputs only.
+
+Run:
+```sh
+python scripts/calculate_electrothermal_response.py \\
+  data/example_synthetic_power_waveform.csv \\
+  data/example_foster_thermal_network.json \\
+  --ambient-c 25 --out electrothermal_response.json
+python -m unittest discover -s tests -v
+```
+
+This milestone computes a thermal response from supplied power; it does not yet solve closed-loop electrical-temperature feedback in ngspice. Foster parameters must be measured for the actual device/package and mounting boundary conditions. The scalar result is not an SOA, junction-temperature or safety rating.
