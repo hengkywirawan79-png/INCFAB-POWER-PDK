@@ -8,7 +8,7 @@ import argparse, csv, json, math, re, shutil, subprocess, tempfile
 from pathlib import Path
 
 PARAMS=("VTO","KP","RD","RS")
-VALUE_RE=re.compile(r"i\\(vds\\)\\s*=\\s*([-+]?(?:[0-9]*\\.)?[0-9]+(?:[eE][-+]?[0-9]+)?)",re.I)
+VALUE_RE=re.compile(r"i\(vds\)\s*=\s*([-+]?(?:[0-9]*\.)?[0-9]+(?:[eE][-+]?[0-9]+)?)",re.I)
 
 def load_data(path):
     with path.open(newline="",encoding="utf-8") as f:
