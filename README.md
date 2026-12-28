@@ -416,3 +416,18 @@ python -m unittest discover -s tests -v
 ```
 
 Qrr and exponential-tail time constant are phenomenological, window- and test-condition-dependent metrics. They do not identify carrier lifetime or uniquely map into the Milestone 26 one-state reservoir. Preserve raw data and document forward current, commutation slew, reverse voltage, temperature, fixture and bandwidth. No physical calibration or qualification is claimed.
+
+
+## Milestone 36 — coupled multi-branch electrothermal feedback
+- Updated `scripts/simulate_pmos002_integrated.py` to support optional Foster multi-branch thermal networks within its transient loop.
+- Each branch uses the exact one-pole update for prior-step channel power; summed branch temperature rise is passed to the coupled electrical charge solver on the next step.
+- `tests/test_simulate_pmos002_electrothermal.py`: tests multi-branch reporting and invalid branch rejection.
+- `data/pmos002_electrothermal.schema.md`: describes configuration and coupling boundaries.
+
+Configuration example:
+```json
+{"thermal_branches":[{"rth_c_per_w":0.8,"tau_s":0.0002},{"rth_c_per_w":1.5,"tau_s":0.02}]}
+```
+The existing scalar `thermal_rth_c_per_w` and `thermal_tau_s` remain the fallback one-pole option.
+
+This is reduced-order, lagged electrothermal feedback, not a calibrated thermal network. Device/package/mounting-specific measured Foster parameters are needed. Diode recovery temperature feedback, spatial gradients, several energy terms and qualification remain outside this implementation; no SOA or safe-junction rating is implied.
