@@ -457,3 +457,17 @@ python scripts/analyze_pmos002_gate_driver.py data/example_pmos002_gate_driver.j
 python -m unittest discover -s tests -v
 ```
 This is a simplified analytical sweep: constant peak gate current, symmetric transition approximation, and no nonlinear Miller plateau dynamics, parasitic inductance, Coss, reverse recovery or thermal loop. Results are candidates only and require device-condition-matched gate-charge data and validation against SPICE and double-pulse measurements.
+
+## Milestone 39 — switching-loss design-space optimization
+- `scripts/optimize_pmos002_switching.py`: Cartesian grid search across gate-drive voltage, switching frequency, drain current and external gate resistance.
+- Ranks feasible candidates by estimated switching plus gate-drive loss; supports optional limits on Miller interval, peak gate current and total loss.
+- `tests/test_optimize_pmos002_switching.py`: tests grid enumeration, constraint filtering and invalid inputs.
+- `data/pmos002_switching_optimization.schema.md`: equations and limitations.
+- Example grid: `data/example_pmos002_switching_optimization.json`.
+
+Run:
+```sh
+python scripts/optimize_pmos002_switching.py data/example_pmos002_switching_optimization.json --out switching_optimization.json
+python -m unittest discover -s tests -v
+```
+The objective is a first-order estimate using Qg*Vdrive*f and VDS*ID*Qgd/Ipeak. It is not a validated loss optimizer: actual Miller plateau, asymmetric switching, parasitics, Coss, reverse recovery, EMI, thermal feedback and SOA are not resolved. Validate candidate points with nonlinear SPICE and device-specific double-pulse/thermal measurements.
